@@ -56,7 +56,9 @@
   // The select always shows AmEx itself; its data-value is the debit card, so the page opens with that card picked
   function setAmexDebitSelect() {
     if (state.amexDebit) amexDebitSelect.setAttribute("data-value", state.amexDebit); else amexDebitSelect.removeAttribute("data-value");
-    $(".bog-select__value", amexDebitSelect).textContent = "American Express";
+    // AmEx card name on top, its balance below
+    $(".bog-select__label", amexDebitSelect).textContent = "American Express Green ••6789";
+    $(".bog-select__value", amexDebitSelect).textContent = "5,000.00 ₾";
     $("#amex-select-msg").textContent = state.amexDebit
       ? "ჩამოიჭრება: " + state.amexDebitLabel
       : "შეეხე და აირჩიე ჩამოჭრის ანგარიში";
