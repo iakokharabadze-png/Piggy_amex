@@ -27,10 +27,17 @@
   function renderStart() {
     // Before a pick: "აირჩიე ბარათი". After: the card name(s) on top, the balance below
     // (one card: its balance; several: their total)
-    var picked = state.cards.map(cardInfo);
-    $(".bog-select__label", cardSelect).textContent = state.cardPicked ? picked.map(function (c) { return c.label; }).join(", ") : "აირჩიე ბარათი";
-    $(".bog-select__value", cardSelect).textContent = state.cardPicked ? money(picked.reduce(function (t, c) { return t + c.balance; }, 0)) : "";
-    if (picked[0]) $(".bog-card-art img", cardSelect).src = picked[0].media;
+    // Several: "არჩეული ბარათები" + count badge on top, the card names below, the cards stacked
+    var picked = state.cards.map(cardInfo), many = state.cardPicked && picked.length > 1;
+    $("#card-select-label").textContent = !state.cardPicked ? "აირჩიე ბარათი" : many ? "არჩეული ბარათები" : picked[0].label;
+    $("#card-select-count").textContent = many ? (picked.length > 99 ? "99+" : picked.length) : "";
+    $("#card-select-count").classList.toggle("pig-hidden", !many);
+    $(".bog-select__value", cardSelect).textContent = !state.cardPicked ? "" : many
+      ? picked.map(function (c) { return c.label; }).join(", ")
+      : money(picked[0].balance);
+    if (picked[0]) $(".pig-card-stack__front img", cardSelect).src = picked[0].media;
+    if (many) $(".pig-card-stack__back img", cardSelect).src = picked[1].media;
+    $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
     $("#amex-cta").classList.toggle("pig-hidden", state.amex);
     $("#amex-select").classList.toggle("pig-hidden", !state.amex);
