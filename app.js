@@ -6,7 +6,7 @@
 
   // amexDebit: the account the AmEx round-ups are charged to. Defaults to the favourite (multi-currency) account.
   var DEFAULT_DEBIT = { value: "a1", label: "Multi-currency Account" };
-  var state = { amount: null, cards: ["c3"], cardPicked: false, amex: false, amexDebit: DEFAULT_DEBIT.value, amexDebitLabel: DEFAULT_DEBIT.label };
+  var state = { amount: null, cards: [], cardPicked: false, amex: false, amexDebit: DEFAULT_DEBIT.value, amexDebitLabel: DEFAULT_DEBIT.label };
 
   /* ---------------- Amount chips (single choice) ---------------- */
   $("#amount-chips").addEventListener("click", function (e) {
@@ -35,6 +35,8 @@
     $(".bog-select__value", cardSelect).textContent = !state.cardPicked ? "" : many
       ? picked.map(function (c) { return c.label; }).join(", ")
       : money(picked[0].balance);
+    // No card chosen yet: no card visual
+    $(".pig-card-stack", cardSelect).classList.toggle("pig-hidden", !state.cardPicked);
     if (picked[0]) $(".pig-card-stack__front img", cardSelect).src = picked[0].media;
     if (many) $(".pig-card-stack__back img", cardSelect).src = picked[1].media;
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
