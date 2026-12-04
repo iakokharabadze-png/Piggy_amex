@@ -7,7 +7,7 @@
 
   // cards: what the piggy bank collects from (accounts + optionally the AmEx credit card)
   // amexDebit: the account AmEx amounts are charged to
-  var state = { amount: null, cards: ["c1"], amexDebit: "a1" };
+  var state = { amount: null, cards: [], amexDebit: "a1" };
 
   /* ---------------- Amount chips (single choice) ---------------- */
   $("#amount-chips").addEventListener("click", function (e) {
@@ -35,25 +35,29 @@
 
   function renderStart() {
     var picked = state.cards.map(function (v) { return info(cardsPage, v); });
-    var many = picked.length > 1, one = picked[0];
+    var none = !picked.length, many = picked.length > 1, one = picked[0];
     var hasAmex = picked.some(function (c) { return c.credit; });
 
+    // None: "აირჩიე ანგარიში", no card visual.
     // One: "არჩეული ანგარიში" (+ star for the favourite) and its balance.
     // Several: "არჩეული ანგარიშები" + count, the names, stacked cards.
-    $("#card-select-label").textContent = many ? "არჩეული ანგარიშები" : "არჩეული ანგარიში";
-    $("#card-select-fav").classList.toggle("pig-hidden", many || !one.fav);
+    $("#card-select-label").textContent = none ? "აირჩიე ანგარიში" : many ? "არჩეული ანგარიშები" : "არჩეული ანგარიში";
+    $("#card-select-fav").classList.toggle("pig-hidden", none || many || !one.fav);
     $("#card-select-count").textContent = many ? (picked.length > 99 ? "99+" : picked.length) : "";
     $("#card-select-count").classList.toggle("pig-hidden", !many);
-    $(".bog-select__value", cardSelect).textContent = many
+    $(".bog-select__value", cardSelect).textContent = none ? "" : many
       ? picked.map(function (c) { return c.label; }).join(", ")
       : one.balance;
 
     // The AmEx card goes in front when it is chosen
-    var front = picked.filter(function (c) { return c.credit; })[0] || one;
-    var back = picked.filter(function (c) { return c !== front; })[0];
-    $(".pig-card-stack__front img", cardSelect).src = front.media;
+    $(".pig-card-stack", cardSelect).classList.toggle("pig-hidden", none);
+    if (!none) {
+      var front = picked.filter(function (c) { return c.credit; })[0] || one;
+      var back = picked.filter(function (c) { return c !== front; })[0];
+      $(".pig-card-stack__front img", cardSelect).src = front.media;
+      if (back) $(".pig-card-stack__back img", cardSelect).src = back.media;
+    }
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
-    if (back) $(".pig-card-stack__back img", cardSelect).src = back.media;
 
     // AmEx chosen → its debit account selector
     amexSelect.classList.toggle("pig-hidden", !hasAmex);
