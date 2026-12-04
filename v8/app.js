@@ -38,8 +38,8 @@
     var many = picked.length > 1, one = picked[0];
     var hasAmex = picked.some(function (c) { return c.credit; });
 
-    // One: "არჩეული ანგარიში" (+ star for the favourite), its balance, the helper text.
-    // Several: "არჩეული ანგარიშები" + count, the names, stacked cards, no helper text.
+    // One: "არჩეული ანგარიში" (+ star for the favourite) and its balance.
+    // Several: "არჩეული ანგარიშები" + count, the names, stacked cards.
     $("#card-select-label").textContent = many ? "არჩეული ანგარიშები" : "არჩეული ანგარიში";
     $("#card-select-fav").classList.toggle("pig-hidden", many || !one.fav);
     $("#card-select-count").textContent = many ? (picked.length > 99 ? "99+" : picked.length) : "";
@@ -47,7 +47,6 @@
     $(".bog-select__value", cardSelect).textContent = many
       ? picked.map(function (c) { return c.label; }).join(", ")
       : one.balance;
-    $("#card-select-msg").classList.toggle("pig-hidden", many);
 
     // The AmEx card goes in front when it is chosen
     var front = picked.filter(function (c) { return c.credit; })[0] || one;
