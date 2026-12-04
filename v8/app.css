@@ -39,26 +39,16 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 /* Section header without a slot hugs its title (Figma SectionHeader Medium: no fixed height) */
 .pig-header { min-height: 0; }
 
-/* AmEx CTA (Ghost · Medium): left-aligned, directly under the selector — 0 gap in Figma */
-.pig-amex-cta { display: flex; margin-top: calc(-1 * var(--spacing-gap-medium)); }
 
-/* AmEx sheet: card row, then the reassurance */
-.pig-sheet { display: flex; flex-direction: column; gap: var(--spacing-gap-medium); }
 
-/* Summary: the title hugs its text (no action button) */
-.pig-sum-section > .bog-section__header { min-height: 0; }
 
-/* Terms text */
-.pig-terms p { margin: 0; font-size: var(--body-small-size); line-height: var(--body-small-line-height); color: var(--text-secondary); }
-.pig-terms .bog-section__content { gap: var(--spacing-gap-small); }
 
-/* AmEx row + its debit-card select */
-.pig-amex { display: flex; flex-direction: column; gap: var(--spacing-gap-small); }
 
-/* Action Card with a delete icon in its Right Slot (the library card only ships a chevron there) */
-.pig-trail { flex: none; color: var(--icon-primary); }
 
 /* Card select with several cards: the second card peeks out above the first (two library Card Placeholders) */
 .pig-card-stack { position: relative; display: flex; flex: none; }
 .pig-card-stack__front { position: relative; }
 .pig-card-stack__back { position: absolute; left: 0; top: 0; transform: translateY(-4px) scale(0.84); transform-origin: top center; }
+
+/* The two account selects sit 8 apart (Figma ↳ Content gap) */
+.bog-section__content.pig-selects { gap: var(--spacing-gap-small); }
