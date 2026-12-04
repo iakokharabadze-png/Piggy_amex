@@ -35,10 +35,6 @@
 
     var ready = !!state.amount && !!state.card && (!state.amex || !!state.amexDebit);
     $("#start-next").disabled = !ready;
-    $("#start-title").textContent = ready ? "გადაამოწმე და ჩართე" : "ჩართე ყულაბა";
-    $("#start-desc").textContent = ready
-      ? "ყულაბა ჩაირთვება ქვემოთ მითითებული პარამეტრებით"
-      : "აირჩიე რა თანხა გინდა გადაირიცხოს ყულაბაში ყოველი გადახდისას";
   }
 
   // The card was chosen on the Account Picker Page

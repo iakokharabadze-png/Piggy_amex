@@ -26,8 +26,11 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pig-hidden { display: none !important; }
 
 /* Intro: illustration + text, then the amount chips centred under it */
-.pig-intro { align-items: center; gap: var(--spacing-gap-default); }
-.pig-chips { justify-content: center; }
+/* Figma: illustration 150×113, 16 to the title, 8 title→description, 16 to the chips */
+.pig-intro { align-items: stretch; gap: var(--spacing-gap-default); }
+.pig-intro .bog-empty { max-width: none; }               /* description spans the full 343 width */
+.pig-intro .bog-illustration { --s: 113px; }             /* 4:3 → 150×113 */
+.bog-chip-group.pig-chips { justify-content: flex-start; gap: var(--spacing-gap-small); }  /* left-aligned rows, 8 apart */
 
 /* Stacked account pickers */
 .pig-pickers { gap: var(--spacing-gap-medium); }
