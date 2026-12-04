@@ -6,7 +6,7 @@
 
   // amexDebit: the account the AmEx round-ups are charged to. Defaults to the favourite (multi-currency) account.
   var DEFAULT_DEBIT = { value: "a1", label: "Multi-currency Account" };
-  var state = { amount: null, card: "c3", cardLabel: "Visa Classic ••7702", cardPicked: false, amex: false, amexDebit: DEFAULT_DEBIT.value, amexDebitLabel: DEFAULT_DEBIT.label };
+  var state = { amount: null, cards: ["c3"], cardPicked: false, amex: false, amexDebit: DEFAULT_DEBIT.value, amexDebitLabel: DEFAULT_DEBIT.label };
 
   /* ---------------- Amount chips (single choice) ---------------- */
   $("#amount-chips").addEventListener("click", function (e) {
@@ -25,26 +25,64 @@
   var cardSelect = $("#card-select");
 
   function renderStart() {
-    // Before a pick: "აირჩიე ბარათი". After: the card name on top, its balance below
-    $(".bog-select__label", cardSelect).textContent = state.cardPicked ? state.cardLabel : "აირჩიე ბარათი";
-    $(".bog-select__value", cardSelect).textContent = state.cardPicked ? state.cardBalance : "";
+    // Before a pick: "აირჩიე ბარათი". After: the card name(s) on top, the balance below
+    // (one card: its balance; several: their total)
+    var picked = state.cards.map(cardInfo);
+    $(".bog-select__label", cardSelect).textContent = state.cardPicked ? picked.map(function (c) { return c.label; }).join(", ") : "აირჩიე ბარათი";
+    $(".bog-select__value", cardSelect).textContent = state.cardPicked ? money(picked.reduce(function (t, c) { return t + c.balance; }, 0)) : "";
+    if (picked[0]) $(".bog-card-art img", cardSelect).src = picked[0].media;
 
     $("#amex-cta").classList.toggle("pig-hidden", state.amex);
     $("#amex-select").classList.toggle("pig-hidden", !state.amex);
     setAmexDebitSelect();
 
-    var ready = !!state.amount && !!state.card && (!state.amex || !!state.amexDebit);
+    var ready = !!state.amount && state.cards.length > 0 && (!state.amex || !!state.amexDebit);
     $("#start-next").disabled = !ready;
   }
 
-  // The card was chosen on the Account Picker Page
-  cardSelect.addEventListener("change", function (e) {
-    state.card = e.detail.value;
-    state.cardLabel = e.detail.label;
-    state.cardBalance = $('#p-cards .bog-picker[data-value="' + e.detail.value + '"]').getAttribute("data-balance");
-    state.cardPicked = true;
-    renderStart();
+  /* ---------------- Card picker: several cards at once (AmEx stays single) ----------------
+     bog-ui's Account Picker Page is single-select, so this page handles its own taps and "არჩევა". */
+  var cardsPage = $("#p-cards");
+  function pickerOf(v) { return $('.bog-picker[data-value="' + v + '"]', cardsPage); }
+  function cardInfo(v) {
+    var p = pickerOf(v);
+    return { value: v, label: p.getAttribute("data-label"), media: p.getAttribute("data-media"),
+             balance: parseFloat(p.getAttribute("data-balance").replace(/[^0-9.]/g, "")) };
+  }
+  function money(n) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₾"; }
+  function markPicked(list) {
+    $$(".bog-picker[data-value]", cardsPage).forEach(function (p) {
+      p.toggleAttribute("data-selected", list.indexOf(p.getAttribute("data-value")) > -1);
+      p.removeAttribute("data-validation");
+    });
+  }
+
+  // Opening the page: show every card that is already chosen (bog-ui marks only one)
+  $(".bog-select__box", cardSelect).addEventListener("click", function () {
+    setTimeout(function () { markPicked(state.cards); }, 0);
   });
+
+  // Capture phase, so bog-ui's single-select handler never sees these taps
+  document.addEventListener("click", function (e) {
+    if (!cardsPage.contains(e.target)) return;
+    var box = e.target.closest(".bog-picker__box");
+    if (box) {
+      e.stopPropagation();
+      var p = box.closest(".bog-picker");
+      p.toggleAttribute("data-selected");
+      $$(".bog-picker[data-value]", cardsPage).forEach(function (o) { o.removeAttribute("data-validation"); });
+      return;
+    }
+    if (e.target.closest("[data-page-choose]")) {
+      var chosen = $$(".bog-picker[data-value][data-selected]", cardsPage).map(function (p) { return p.getAttribute("data-value"); });
+      if (!chosen.length) return;            // nothing chosen: bog-ui shows its error
+      e.stopPropagation();
+      state.cards = chosen;
+      state.cardPicked = true;
+      BOG.closeAccountPage(cardsPage);
+      renderStart();
+    }
+  }, true);
 
   /* ---------------- AmEx selector → its page: the card it is charged to, and removal ---------------- */
   var amexDebitSelect = $("#amex-select");
