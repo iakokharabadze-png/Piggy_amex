@@ -25,8 +25,9 @@
   var cardSelect = $("#card-select");
 
   function renderStart() {
-    // Figma: a default card is already set, the label stays "აირჩიე ბარათი" until the user picks one
-    $(".bog-select__label", cardSelect).textContent = state.cardPicked ? "ბარათი" : "აირჩიე ბარათი";
+    // Before a pick: "აირჩიე ბარათი". After: the card name on top, its balance below
+    $(".bog-select__label", cardSelect).textContent = state.cardPicked ? state.cardLabel : "აირჩიე ბარათი";
+    $(".bog-select__value", cardSelect).textContent = state.cardPicked ? state.cardBalance : "";
 
     $("#amex-cta").classList.toggle("pig-hidden", state.amex);
     $("#amex-select").classList.toggle("pig-hidden", !state.amex);
@@ -44,6 +45,7 @@
   cardSelect.addEventListener("change", function (e) {
     state.card = e.detail.value;
     state.cardLabel = e.detail.label;
+    state.cardBalance = $('#p-cards .bog-picker[data-value="' + e.detail.value + '"]').getAttribute("data-balance");
     state.cardPicked = true;
     renderStart();
   });
