@@ -65,9 +65,11 @@
     });
   }
 
+  function showCardsError(on) { $("#cards-error").classList.toggle("pig-hidden", !on); }
+
   // Opening the page: show every card that is already chosen (bog-ui marks only one)
   $(".bog-select__box", cardSelect).addEventListener("click", function () {
-    setTimeout(function () { markPicked(state.cards); }, 0);
+    setTimeout(function () { markPicked(state.cards); showCardsError(false); }, 0);
   });
 
   // Capture phase, so bog-ui's single-select handler never sees these taps
@@ -78,16 +80,14 @@
       e.stopPropagation();
       var p = box.closest(".bog-picker");
       p.toggleAttribute("data-selected");
+      showCardsError(false);
       $$(".bog-picker[data-value]", cardsPage).forEach(function (o) { o.removeAttribute("data-validation"); });
       return;
     }
     if (e.target.closest("[data-page-choose]")) {
       var chosen = $$(".bog-picker[data-value][data-selected]", cardsPage).map(function (p) { return p.getAttribute("data-value"); });
-      if (!chosen.length) {                  // nothing chosen: bog-ui marks the pickers, the Feedback says why
-        BOG.toast({ status: "negative", text: "ანგარიშის არჩევა აუცილებელია" });
-        return;
-      }
-      e.stopPropagation();
+      e.stopPropagation();                   // bog-ui would mark the accounts red; here only the Feedback shows
+      if (!chosen.length) { showCardsError(true); return; }
       state.cards = chosen;
       state.cardPicked = true;
       BOG.closeAccountPage(cardsPage);
