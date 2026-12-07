@@ -45,6 +45,8 @@
   color: var(--_fg);
   font-family: var(--font-family-bog);
 }
+/* No action buttons: one row only, so the empty actions row and its 12px gap don't pad the bottom */
+.bog-feedback:not(:has(> .bog-feedback__actions)) { grid-template-areas: "icon text close"; }
 /* Status icon: 16px coloured circle with the glyph, 4px from the top */
 .bog-feedback::before {
   content: "";
