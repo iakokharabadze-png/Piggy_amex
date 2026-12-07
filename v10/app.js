@@ -104,11 +104,9 @@
     var picked = state.cards.map(cardInfo);
     var fav = picked.filter(function (c) { return c.fav; })[0];
     var first = fav || picked[0];
-    if (picked.length === 1) {
-      return "ყულაბის თანხა ჩამოიჭრება " + first.label + " ანგარიშიდან. თუ მასზე საკმარისი თანხა არ იქნება, ამ გადახდისას ყულაბაში არაფერი ჩაირიცხება";
-    }
-    return "ყულაბის თანხა ჯერ " + (fav ? "რჩეული ანგარიშიდან (" + first.label + ")" : first.label + " ანგარიშიდან") +
-      " ჩამოიჭრება, თუ იქ საკმარისი თანხა არ იქნება — სხვა არჩეული ანგარიშიდან. თუ არცერთზე არ იქნება საკმარისი თანხა, ამ გადახდისას ყულაბაში არაფერი ჩაირიცხება";
+    var none = " თუ არცერთზე არ იქნება საკმარისი თანხა, ყულაბაში არაფერი ჩაირიცხება";
+    if (picked.length === 1) return "თანხა ჩამოიჭრება " + first.label + " ანგარიშიდან." + none.replace("არცერთზე", "მასზე");
+    return "თანხა ჯერ " + (fav ? "რჩეული" : first.label) + " ანგარიშიდან ჩამოიჭრება, შემდეგ — სხვა არჩეულიდან." + none;
   }
   var amexConfirmed = false;
   $("#amex-toggle").addEventListener("change", function () {
