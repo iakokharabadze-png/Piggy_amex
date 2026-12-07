@@ -106,7 +106,7 @@
     var first = fav || picked[0];
     var none = " თუ არცერთზე არ იქნება საკმარისი თანხა, ყულაბაში არაფერი ჩაირიცხება";
     if (picked.length === 1) return "თანხა ჩამოიჭრება " + first.label + " ანგარიშიდან." + none.replace("არცერთზე", "მასზე");
-    return "თანხა ჯერ " + (fav ? "რჩეული" : first.label) + " ანგარიშიდან ჩამოიჭრება, შემდეგ — სხვა არჩეულიდან." + none;
+    return "თანხა ჯერ " + (fav ? "რჩეული" : first.label) + " ანგარიშიდან ჩამოიჭრება, თუ მასზე საკმარისი თანხა არ იქნება — სხვა არჩეულიდან. თუ არცერთზე არ იქნება, ყულაბაში არაფერი ჩაირიცხება";
   }
   var amexConfirmed = false;
   $("#amex-toggle").addEventListener("change", function () {
