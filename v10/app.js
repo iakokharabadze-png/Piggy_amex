@@ -98,9 +98,21 @@
     renderStart();
     BOG.toast({ status: "positive", title: "AmEx მოიხსნა", text: "შეგროვება მხოლოდ არჩეული ანგარიშებიდან გაგრძელდება" });
   }
+  // The sheet spells out where each AmEx round-up comes from: the favourite account first (else the first one chosen),
+  // then the other chosen accounts; with no money on any of them, nothing goes to the piggy bank that time
+  function amexNote() {
+    var picked = state.cards.map(cardInfo);
+    var fav = picked.filter(function (c) { return c.fav; })[0];
+    var first = fav || picked[0];
+    if (picked.length === 1) {
+      return "ყულაბის თანხა ჩამოიჭრება " + first.label + " ანგარიშიდან. თუ მასზე საკმარისი თანხა არ იქნება, ამ გადახდისას ყულაბაში არაფერი ჩაირიცხება";
+    }
+    return "ყულაბის თანხა ჯერ " + (fav ? "რჩეული ანგარიშიდან (" + first.label + ")" : first.label + " ანგარიშიდან") +
+      " ჩამოიჭრება, თუ იქ საკმარისი თანხა არ იქნება — სხვა არჩეული ანგარიშიდან. თუ არცერთზე არ იქნება საკმარისი თანხა, ამ გადახდისას ყულაბაში არაფერი ჩაირიცხება";
+  }
   var amexConfirmed = false;
   $("#amex-toggle").addEventListener("change", function () {
-    if (this.checked) { amexConfirmed = false; BOG.openSheet("amex-sheet", this); }
+    if (this.checked) { amexConfirmed = false; $("#amex-sheet-note").textContent = amexNote(); BOG.openSheet("amex-sheet", this); }
     else removeAmex();
   });
   $("#amex-confirm").addEventListener("click", function () {
@@ -108,6 +120,10 @@
     state.amex = true;
     BOG.closeSheet($("#amex-sheet"));
     renderStart();
+    // Feedback once the sheet has slid away
+    setTimeout(function () {
+      BOG.toast({ status: "positive", title: "AmEx დაემატა", text: "AmEx-ით გადახდისას ყულაბაში იმავე თანხას გადავრიცხავთ" });
+    }, 300);
   });
   // Sheet closed without "დამატება" (×, overlay, swipe): the toggle goes back off
   $("#amex-sheet").addEventListener("sheetclose", function () {
