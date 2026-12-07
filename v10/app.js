@@ -41,7 +41,7 @@
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
     // The AmEx toggle appears only once an account is chosen
-    $("#amex-toggle-row").classList.toggle("pig-hidden", !state.cardPicked);
+    $("#amex-section").classList.toggle("pig-hidden", !state.cardPicked);
     $("#amex-toggle").checked = state.amex;
 
     var ready = !!state.amount && state.cards.length > 0;

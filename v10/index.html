@@ -61,19 +61,17 @@
                 <span class="bog-select__chevron"></span>
               </button>
             </div>
-
-            <!-- Shown once an account is chosen. AmEx on / off: switching on opens the explanation sheet, switching off removes AmEx.
-                 With AmEx on, each round-up is charged to whichever selected card has enough money -->
-            <label class="bog-toggle pig-hidden" id="amex-toggle-row">
-              <span class="bog-toggle__row">
-                <span class="bog-toggle__text">
-                  <span class="bog-toggle__title">American Express-ის დამატება</span>
-                  <span class="bog-toggle__desc">AmEx-ზე დამატებით არაფერი დაგერიცხება</span>
-                </span>
-                <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle">
-              </span>
-            </label>
           </div>
+        </section>
+
+        <!-- Shown once an account is chosen: AmEx on / off sits in the Section header's slot.
+             Switching on opens the explanation sheet, switching off removes AmEx.
+             With AmEx on, each round-up is charged to whichever selected account has enough money -->
+        <section class="bog-section pig-hidden" id="amex-section">
+          <header class="bog-section__header pig-header">
+            <div class="bog-section__heading"><h2 class="bog-section__title">American Express-ის დამატება</h2><p class="bog-section__desc">AmEx-ზე დამატებით არაფერი დაგერიცხება</p></div>
+            <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="American Express-ის დამატება">
+          </header>
         </section>
       </main>
     </div>
