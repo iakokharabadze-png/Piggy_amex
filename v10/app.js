@@ -24,11 +24,11 @@
   var cardSelect = $("#card-select");
 
   function renderStart() {
-    // Before a pick: "აირჩიე ბარათი". After: the card name(s) on top, the balance below
-    // (one card: its balance; several: their total)
-    // Several: "არჩეული ბარათები" + count badge on top, the card names below, the cards stacked
+    // Before a pick: "აირჩიე ანგარიში". One: "არჩეული ანგარიში" (+ star for the favourite) and its balance.
+    // Several: "არჩეული ანგარიშები" + count badge, the names below, the cards stacked
     var picked = state.cards.map(cardInfo), many = state.cardPicked && picked.length > 1;
-    $("#card-select-label").textContent = !state.cardPicked ? "აირჩიე ბარათი" : many ? "არჩეული ბარათები" : picked[0].label;
+    $("#card-select-label").textContent = !state.cardPicked ? "აირჩიე ანგარიში" : many ? "არჩეული ანგარიშები" : "არჩეული ანგარიში";
+    $("#card-select-fav").classList.toggle("pig-hidden", !state.cardPicked || many || !picked[0].fav);
     $("#card-select-count").textContent = many ? (picked.length > 99 ? "99+" : picked.length) : "";
     $("#card-select-count").classList.toggle("pig-hidden", !many);
     $(".bog-select__value", cardSelect).textContent = !state.cardPicked ? "" : many
@@ -40,19 +40,21 @@
     if (many) $(".pig-card-stack__back img", cardSelect).src = picked[1].media;
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
+    // The AmEx toggle appears only once an account is chosen
+    $("#amex-toggle-row").classList.toggle("pig-hidden", !state.cardPicked);
     $("#amex-toggle").checked = state.amex;
 
     var ready = !!state.amount && state.cards.length > 0;
     $("#start-next").disabled = !ready;
   }
 
-  /* ---------------- Card picker: several cards at once (AmEx stays single) ----------------
+  /* ---------------- Account picker: several accounts at once ----------------
      bog-ui's Account Picker Page is single-select, so this page handles its own taps and "არჩევა". */
   var cardsPage = $("#p-cards");
   function pickerOf(v) { return $('.bog-picker[data-value="' + v + '"]', cardsPage); }
   function cardInfo(v) {
     var p = pickerOf(v);
-    return { value: v, label: p.getAttribute("data-label"), media: p.getAttribute("data-media"),
+    return { value: v, label: p.getAttribute("data-label"), media: p.getAttribute("data-media"), fav: p.hasAttribute("data-fav"),
              balance: parseFloat(p.getAttribute("data-balance").replace(/[^0-9.]/g, "")) };
   }
   function money(n) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₾"; }
@@ -94,7 +96,7 @@
   function removeAmex() {
     state.amex = false;
     renderStart();
-    BOG.toast({ status: "positive", title: "AmEx მოიხსნა", text: "შეგროვება მხოლოდ არჩეული ბარათებიდან გაგრძელდება" });
+    BOG.toast({ status: "positive", title: "AmEx მოიხსნა", text: "შეგროვება მხოლოდ არჩეული ანგარიშებიდან გაგრძელდება" });
   }
   var amexConfirmed = false;
   $("#amex-toggle").addEventListener("change", function () {
