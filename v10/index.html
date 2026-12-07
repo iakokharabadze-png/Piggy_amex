@@ -62,7 +62,8 @@
               </button>
             </div>
 
-            <!-- AmEx on / off: switching on opens the explanation sheet, switching off removes AmEx -->
+            <!-- AmEx on / off: switching on opens the explanation sheet, switching off removes AmEx.
+                 With AmEx on, each round-up is charged to whichever selected card has enough money -->
             <label class="bog-toggle" id="amex-toggle-row">
               <span class="bog-toggle__row">
                 <span class="bog-toggle__text">
@@ -72,20 +73,6 @@
                 <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle">
               </span>
             </label>
-
-            <!-- Once added: AmEx itself is a selector. Inside, the user picks (or changes) the card its round-ups are charged to,
-                 and can remove AmEx there -->
-            <div class="bog-select pig-hidden" data-variant="account" data-page="p-amex-debit" id="amex-select">
-              <button type="button" class="bog-select__box">
-                <span class="bog-select__text">
-                  <span class="bog-select__label">American Express Green ••6789</span>
-                  <span class="bog-select__value">5,000.00 ₾</span>
-                </span>
-                <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
-                <span class="bog-select__chevron"></span>
-              </button>
-              <p class="bog-select__message" id="amex-select-msg">ჩამოიჭრება არჩეული ბარათიდან</p>
-            </div>
           </div>
         </section>
       </main>
@@ -152,74 +139,6 @@
     </footer>
   </div>
 
-  <!-- ============ AmEx · საიდან ჩამოიჭრება თანხა? (Account Picker Page, single select) ============ -->
-  <div class="bog-account-page" id="p-amex-debit" hidden role="dialog" aria-modal="true" aria-label="საიდან ჩამოიჭრება თანხა?">
-    <header class="bog-navbar" data-background>
-      <div class="bog-navbar__header">
-        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="უკან" data-page-close><span class="bog-icon" data-icon="chevron-left"></span></button>
-        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">საიდან ჩამოიჭრება თანხა?</h1></div>
-        <div class="bog-navbar__actions"><button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="ჩატი"><span class="bog-icon" data-icon="chat"></span></button></div>
-      </div>
-    </header>
-    <div class="bog-account-page__body">
-      <main class="bog-section-page">
-        <!-- Action Card: remove AmEx (Right Slot = delete icon) -->
-        <section class="bog-section"><div class="bog-section__content">
-          <button type="button" class="bog-action-card" id="amex-remove">
-            <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
-            <span class="bog-action-card__content"><span class="bog-action-card__title">AmEx-ის მოხსნა</span></span>
-            <span class="bog-icon pig-trail" data-icon="delete-16"></span>
-          </button>
-        </div></section>
-        <section class="bog-section" data-size="small">
-          <header class="bog-section__header" style="min-height:0"><div class="bog-section__heading"><h2 class="bog-section__title">ჩამოჭრის ანგარიში</h2><p class="bog-section__desc">AmEx-ით გადახდისას ყულაბის თანხა ამ ანგარიშიდან გადავა</p></div></header>
-          <div class="bog-section__content bog-picker-group pig-pickers">
-            <div class="bog-picker" data-value="a1" data-label="Multi-currency Account" data-media="assets/img/card-amex-green.png">
-              <div class="bog-picker__box" role="button" tabindex="0">
-                <div class="bog-picker__head">
-                  <div class="bog-picker__info">
-                    <span class="bog-picker__title">Multi-currency Account<span class="bog-picker__fav"></span></span>
-                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">2,000.00</span><span class="bog-amount__currency">₾</span></div></div>
-                  </div>
-                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-multi.png" alt=""></span>
-                </div>
-                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">200.00</span>₾</span><span class="bog-amount__balance" data-active><span class="bog-amount__num">28.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
-              </div>
-            </div>
-            <div class="bog-picker" data-value="a2" data-label="GE00BG0000000123456789" data-media="assets/img/card-amex-green.png">
-              <div class="bog-picker__box" role="button" tabindex="0">
-                <div class="bog-picker__head">
-                  <div class="bog-picker__info">
-                    <span class="bog-picker__title">GE00BG0000000123456789</span>
-                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">40.00</span><span class="bog-amount__currency">₾</span></div></div>
-                  </div>
-                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-biz-grey.png" alt=""></span>
-                </div>
-                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">200.00</span>₾</span><span class="bog-amount__balance" data-active><span class="bog-amount__num">28.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
-              </div>
-            </div>
-            <div class="bog-picker" data-value="a3" data-label="GE00BG0000000123456789" data-media="assets/img/card-amex-green.png">
-              <div class="bog-picker__box" role="button" tabindex="0">
-                <div class="bog-picker__head">
-                  <div class="bog-picker__info">
-                    <span class="bog-picker__title">GE00BG0000000123456789</span>
-                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">0.00</span><span class="bog-amount__currency">₾</span></div></div>
-                  </div>
-                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-fan10.png" alt=""></span>
-                </div>
-                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">200.00</span>₾</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-    <footer class="bog-stickybar">
-      <div class="bog-stickybar__buttons"><button class="bog-btn" data-type="primary" data-width="fill" data-page-choose>არჩევა</button></div>
-      <span class="bog-stickybar__home"></span>
-    </footer>
-  </div>
-
   <!-- ============ AmEx-ის დამატება (Bottom Sheet) ============ -->
   <div class="bog-sheet" id="amex-sheet" hidden>
     <div class="bog-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="amex-sheet-title">
@@ -236,7 +155,7 @@
         <div class="bog-feedback" data-status="info">
           <div class="bog-feedback__text">
             <p class="bog-feedback__title">საკრედიტო ლიმიტი არ იხარჯება</p>
-            <p class="bog-feedback__desc" id="amex-sheet-note">ყულაბის თანხა ჩამოიჭრება შენი არჩეული ანგარიშიდან, AmEx-ზე დამატებით არაფერი დაგერიცხება. ანგარიშს შემდეგ შეცვლი</p>
+            <p class="bog-feedback__desc" id="amex-sheet-note">ყულაბის თანხა ჩამოიჭრება არჩეული ბარათებიდან, რომელზეც საკმარისი თანხაა. AmEx-ზე დამატებით არაფერი დაგერიცხება</p>
           </div>
         </div>
       </div>

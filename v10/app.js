@@ -1,12 +1,11 @@
-/* Piggy bank v10 (copy of v9) — one card selector + AmEx with its own debit account. Components and their behaviour come from bog-ui. */
+/* Piggy bank v10 (copy of v9) — one card selector + AmEx toggle; AmEx round-ups are charged to any selected card with money. Components and their behaviour come from bog-ui. */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // amexDebit: the account the AmEx round-ups are charged to. Defaults to the favourite (multi-currency) account.
-  var DEFAULT_DEBIT = { value: "a1", label: "Multi-currency Account" };
-  var state = { amount: null, cards: [], cardPicked: false, amex: false, amexDebit: DEFAULT_DEBIT.value, amexDebitLabel: DEFAULT_DEBIT.label };
+  // amex: AmEx round-ups on. They have no account of their own: each one is charged to whichever selected card has enough money.
+  var state = { amount: null, cards: [], cardPicked: false, amex: false };
 
   /* ---------------- Amount chips (single choice) ---------------- */
   $("#amount-chips").addEventListener("click", function (e) {
@@ -42,10 +41,8 @@
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
     $("#amex-toggle").checked = state.amex;
-    $("#amex-select").classList.toggle("pig-hidden", !state.amex);
-    setAmexDebitSelect();
 
-    var ready = !!state.amount && state.cards.length > 0 && (!state.amex || !!state.amexDebit);
+    var ready = !!state.amount && state.cards.length > 0;
     $("#start-next").disabled = !ready;
   }
 
@@ -93,32 +90,11 @@
     }
   }, true);
 
-  /* ---------------- AmEx selector → its page: the card it is charged to, and removal ---------------- */
-  var amexDebitSelect = $("#amex-select");
-
-  // The select always shows AmEx itself; its data-value is the debit card, so the page opens with that card picked
-  function setAmexDebitSelect() {
-    if (state.amexDebit) amexDebitSelect.setAttribute("data-value", state.amexDebit); else amexDebitSelect.removeAttribute("data-value");
-    // AmEx card name on top, its balance below
-    $(".bog-select__label", amexDebitSelect).textContent = "American Express Green ••6789";
-    $(".bog-select__value", amexDebitSelect).textContent = "5,000.00 ₾";
-    $("#amex-select-msg").textContent = state.amexDebit
-      ? "ჩამოიჭრება: " + state.amexDebitLabel
-      : "შეეხე და აირჩიე ჩამოჭრის ანგარიში";
-  }
-
-  amexDebitSelect.addEventListener("change", function (e) {
-    state.amexDebit = e.detail.value;
-    state.amexDebitLabel = e.detail.label;
-    renderStart();
-  });
-
-  /* ---------------- AmEx: toggle → sheet → selector ---------------- */
+  /* ---------------- AmEx: toggle → sheet ---------------- */
   function removeAmex() {
     state.amex = false;
-    state.amexDebit = DEFAULT_DEBIT.value; state.amexDebitLabel = DEFAULT_DEBIT.label;
     renderStart();
-    BOG.toast({ status: "positive", title: "AmEx მოიხსნა", text: "შეგროვება მხოლოდ არჩეული ბარათიდან გაგრძელდება" });
+    BOG.toast({ status: "positive", title: "AmEx მოიხსნა", text: "შეგროვება მხოლოდ არჩეული ბარათებიდან გაგრძელდება" });
   }
   var amexConfirmed = false;
   $("#amex-toggle").addEventListener("change", function () {
@@ -134,11 +110,6 @@
   // Sheet closed without "დამატება" (×, overlay, swipe): the toggle goes back off
   $("#amex-sheet").addEventListener("sheetclose", function () {
     if (!amexConfirmed && !state.amex) renderStart();
-  });
-  $("#amex-remove").addEventListener("click", function () {
-    BOG.closeAccountPage($("#p-amex-debit"));
-    // Feedback drops in once the page has slid away (its close motion is 250ms)
-    setTimeout(removeAmex, 300);
   });
 
   // The flow in this design ends here: the summary is the next design
