@@ -41,11 +41,31 @@
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
     // The AmEx toggle appears only once an account is chosen
-    $("#amex-section").classList.toggle("pig-hidden", !state.cardPicked);
+    showAmexSection(state.cardPicked);
     $("#amex-toggle").checked = state.amex;
 
     var ready = !!state.amount && state.cards.length > 0;
     $("#start-next").disabled = !ready;
+  }
+
+  /* AmEx section in / out: fade + scale (in: 0.95 → 1, out: 1 → 0.95). No motion when the user asks for reduced motion. */
+  var EASE = "cubic-bezier(0.33, 0, 0.16, 1)";
+  function showAmexSection(show) {
+    var el = $("#amex-section"), shown = !el.classList.contains("pig-hidden");
+    if (show === shown && !el._leaving) return;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (el._anim) { el._anim.cancel(); el._anim = null; }
+    el._leaving = false;
+    if (show) {
+      el.classList.remove("pig-hidden");
+      if (!still) el._anim = el.animate({ opacity: [0, 1], transform: ["scale(0.95)", "scale(1)"] }, { duration: 300, delay: 200, easing: EASE, fill: "backwards" });  // starts once the account page has slid away
+    } else if (still) {
+      el.classList.add("pig-hidden");
+    } else {
+      el._leaving = true;
+      el._anim = el.animate({ opacity: [1, 0], transform: ["scale(1)", "scale(0.95)"] }, { duration: 200, easing: EASE, fill: "forwards" });
+      el._anim.onfinish = function () { el.classList.add("pig-hidden"); el._anim.cancel(); el._anim = null; el._leaving = false; };
+    }
   }
 
   /* ---------------- Account picker: several accounts at once ----------------

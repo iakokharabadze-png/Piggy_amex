@@ -54,3 +54,6 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pig-card-stack { position: relative; display: flex; flex: none; }
 .pig-card-stack__front { position: relative; }
 .pig-card-stack__back { position: absolute; left: 0; top: 0; transform: translateY(-4px) scale(0.84); transform-origin: top center; }
+
+/* AmEx section scales from its top edge when it appears / leaves */
+#amex-section { transform-origin: center top; }
