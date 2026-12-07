@@ -26,7 +26,7 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pig-hidden { display: none !important; }
 
 /* Intro: illustration + text, then the amount chips centred under it */
-/* Figma: illustration 150×113, 16 to the title, 8 title→description, 16 to the chips */
+/* Figma: illustration 150×113, 16 to the title, 8 title→description; the chips are their own section (32 below) */
 .pig-intro { align-items: stretch; gap: var(--spacing-gap-default); }
 .pig-intro .bog-empty { max-width: none; }               /* description spans the full 343 width */
 .pig-intro .bog-illustration { --s: 113px; }             /* 4:3 → 150×113 */
