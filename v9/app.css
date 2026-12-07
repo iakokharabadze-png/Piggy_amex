@@ -60,3 +60,7 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pig-card-stack { position: relative; display: flex; flex: none; }
 .pig-card-stack__front { position: relative; }
 .pig-card-stack__back { position: absolute; left: 0; top: 0; transform: translateY(-4px) scale(0.84); transform-origin: top center; }
+
+/* Sources: card select → AmEx toggle 24, toggle → AmEx select 16 */
+.bog-section__content.pig-sources { gap: var(--spacing-gap-default); }
+.pig-sources > .bog-toggle { margin-top: var(--spacing-gap-small); }
