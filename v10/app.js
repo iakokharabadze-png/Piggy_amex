@@ -83,7 +83,10 @@
     }
     if (e.target.closest("[data-page-choose]")) {
       var chosen = $$(".bog-picker[data-value][data-selected]", cardsPage).map(function (p) { return p.getAttribute("data-value"); });
-      if (!chosen.length) return;            // nothing chosen: bog-ui shows its error
+      if (!chosen.length) {                  // nothing chosen: bog-ui marks the pickers, the Feedback says why
+        BOG.toast({ status: "negative", text: "ანგარიშის არჩევა აუცილებელია" });
+        return;
+      }
       e.stopPropagation();
       state.cards = chosen;
       state.cardPicked = true;
