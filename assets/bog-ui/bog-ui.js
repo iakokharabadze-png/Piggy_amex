@@ -1018,7 +1018,8 @@
       var ms = o.timeout || (o.actions && o.actions.length ? 8000 : 4000);
       var wait = function () { setTimeout(function () { if (el.isConnected) dismiss(el); }, ms); };
       var enter = el.getAnimations ? el.getAnimations()[0] : null;
-      if (enter) enter.finished.then(wait, function () {}); else setTimeout(wait, 500);
+      // start the timer even if the enter animation is interrupted (a cancelled animation rejects .finished)
+      if (enter) enter.finished.then(wait, wait); else setTimeout(wait, 500);
     }
     return el;
   }
