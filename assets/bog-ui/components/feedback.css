@@ -72,12 +72,7 @@
   line-height: var(--body-medium-line-height);
   font-weight: var(--body-medium-weight);
 }
-/* No title: description uses Body/Large */
-.bog-feedback__text:not(:has(.bog-feedback__title)) .bog-feedback__desc {
-  font-size: var(--body-large-size);
-  line-height: var(--body-large-line-height);
-  font-weight: var(--body-large-weight);
-}
+/* No title: the description keeps its own style (Body/Medium); it is not enlarged into a title */
 
 .bog-feedback__close {
   grid-area: close;

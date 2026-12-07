@@ -54,13 +54,3 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pig-card-stack { position: relative; display: flex; flex: none; }
 .pig-card-stack__front { position: relative; }
 .pig-card-stack__back { position: absolute; left: 0; top: 0; transform: translateY(-4px) scale(0.84); transform-origin: top center; }
-
-
-
-/* Error Feedback above "არჩევა": the text is a description (Body/Medium), not title-sized.
-   bog-ui turns a lone description into Body/Large, so this keeps the description style */
-.bog-feedback.pig-feedback-desc .bog-feedback__text .bog-feedback__desc {
-  font-size: var(--body-medium-size);
-  line-height: var(--body-medium-line-height);
-  font-weight: var(--body-medium-weight);
-}
