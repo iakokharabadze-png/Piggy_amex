@@ -51,8 +51,7 @@
     if (many) $(".pig-card-stack__back img", cardSelect).src = picked[1].media;
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
-    // AmEx — the section appears once an account is chosen; the toggle reveals its own debit account
-    reveal($("#amex-section"), any, 200);           // after the account page has slid away
+    // AmEx — the offer is visible from the start; the toggle reveals its own debit account
     $("#amex-toggle").checked = state.amex;
     reveal($("#amex-config"), state.amex, 0);
     var debit = state.amexDebit ? info(amexPage, state.amexDebit) : null;
