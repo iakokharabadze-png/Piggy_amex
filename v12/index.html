@@ -75,8 +75,20 @@
         <section class="bog-section pig-hidden" id="amex-section">
           <header class="bog-section__header pig-header">
             <div class="bog-section__heading"><h2 class="bog-section__title">AmEx-ითაც შეაგროვე</h2><p class="bog-section__desc">საკრედიტო ლიმიტი არ იხარჯება, თანხა შენი ანგარიშიდან ჩამოიჭრება</p></div>
-            <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="AmEx-ითაც შეაგროვე">
           </header>
+          <!-- The AmEx card itself carries the switch: List item (card left) + Toggle Switch on the right; the whole row toggles -->
+          <div class="bog-section__content">
+            <div class="bog-list">
+              <label class="bog-list-item">
+                <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
+                <span class="bog-list-item__content">
+                  <span class="bog-list-item__label">American Express Green</span>
+                  <span class="bog-list-item__subtitle">****6789</span>
+                </span>
+                <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="AmEx-ითაც შეაგროვე">
+              </label>
+            </div>
+          </div>
           <!-- Toggle on: the account AmEx round-ups are charged to opens right here (favourite preselected), no sheet -->
           <div class="bog-section__content pig-hidden" id="amex-config">
             <div class="bog-select" data-variant="account" data-page="p-amex-accounts" id="amex-select">
