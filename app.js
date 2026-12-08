@@ -43,6 +43,7 @@
 
     $("#amex-cta").classList.toggle("pig-hidden", state.amex);
     $("#amex-select").classList.toggle("pig-hidden", !state.amex);
+    $("#amex-info").classList.toggle("pig-hidden", !state.amex);
     setAmexDebitSelect();
 
     var ready = !!state.amount && state.cards.length > 0 && (!state.amex || !!state.amexDebit);
