@@ -76,8 +76,15 @@
               </div>
             </div>
 
-            <!-- AmEx: the one account its round-ups are charged to; the line under it says the credit limit is not used -->
+            <!-- AmEx: the credit limit promise, then the one account its round-ups are charged to -->
             <div class="pig-mode pig-hidden" id="mode-amex">
+              <!-- The key promise, stated up front (an info Feedback, not a helper line people skip) -->
+              <div class="bog-feedback" data-status="info">
+                <div class="bog-feedback__text">
+                  <p class="bog-feedback__title">AmEx-ის ლიმიტი არ იხარჯება</p>
+                  <p class="bog-feedback__desc">თანხა ქვემოთ არჩეული ანგარიშიდან ჩამოიჭრება</p>
+                </div>
+              </div>
               <div class="bog-select" data-variant="account" data-page="p-amex-accounts" id="amex-select">
                 <button type="button" class="bog-select__box">
                   <span class="bog-select__text">
@@ -87,7 +94,6 @@
                   <span class="bog-card-art pig-hidden" data-size="40" id="amex-select-art"><img src="assets/img/card-visa-sky.png" alt=""></span>
                   <span class="bog-select__chevron"></span>
                 </button>
-                <p class="bog-select__message">AmEx-ით გადახდისას თანხა ამ ანგარიშიდან ჩამოიჭრება, საკრედიტო ლიმიტი არ იხარჯება</p>
               </div>
             </div>
           </div>
