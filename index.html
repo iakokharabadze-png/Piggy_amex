@@ -79,14 +79,6 @@
               </button>
               <p class="bog-select__message" id="amex-select-msg">ჩამოიჭრება არჩეული ბარათიდან</p>
             </div>
-
-            <!-- Once added: the credit-limit reassurance stays on the screen, not only in the sheet -->
-            <div class="bog-feedback pig-hidden" data-status="info" id="amex-info">
-              <div class="bog-feedback__text">
-                <p class="bog-feedback__title">საკრედიტო ლიმიტი არ იხარჯება</p>
-                <p class="bog-feedback__desc">ყულაბის თანხა ჩამოიჭრება შენი არჩეული ანგარიშიდან, AmEx-ზე დამატებით არაფერი დაგერიცხება. ანგარიშს შემდეგ შეცვლი</p>
-              </div>
-            </div>
           </div>
         </section>
       </main>
@@ -171,6 +163,13 @@
             <span class="bog-action-card__content"><span class="bog-action-card__title">AmEx-ის მოხსნა</span></span>
             <span class="bog-icon pig-trail" data-icon="delete-16"></span>
           </button>
+          <!-- The credit-limit reassurance, next to the AmEx card -->
+          <div class="bog-feedback" data-status="info">
+            <div class="bog-feedback__text">
+              <p class="bog-feedback__title">საკრედიტო ლიმიტი არ იხარჯება</p>
+              <p class="bog-feedback__desc">ყულაბის თანხა ჩამოიჭრება შენი არჩეული ანგარიშიდან, AmEx-ზე დამატებით არაფერი დაგერიცხება. ანგარიშს შემდეგ შეცვლი</p>
+            </div>
+          </div>
         </div></section>
         <section class="bog-section" data-size="small">
           <header class="bog-section__header" style="min-height:0"><div class="bog-section__heading"><h2 class="bog-section__title">ჩამოჭრის ანგარიში</h2><p class="bog-section__desc">AmEx-ით გადახდისას ყულაბის თანხა ამ ანგარიშიდან გადავა</p></div></header>
