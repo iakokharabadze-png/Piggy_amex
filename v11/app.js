@@ -1,5 +1,5 @@
 /* Piggy bank v11 — "საიდან შეაგროვებ?" has a Segmented Control:
-   სტანდარტულით: accounts, several at once (the round-up comes from the account paid with);
+   სადებეტოთი: accounts, several at once (the round-up comes from the account paid with);
    ამექსით: AmEx payments, charged to one account (the AmEx credit limit is not used); it follows the standard choice.
    Components and their behaviour come from bog-ui. */
 (function () {
