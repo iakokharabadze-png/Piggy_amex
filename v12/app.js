@@ -56,7 +56,7 @@
     reveal($("#amex-config"), state.amex, 0);
     var debit = state.amexDebit ? info(amexPage, state.amexDebit) : null;
     if (debit) amexSelect.setAttribute("data-value", debit.value); else amexSelect.removeAttribute("data-value");
-    $("#amex-select-label").textContent = debit ? "არჩეული ანგარიში" : "აირჩიე ანგარიში";
+    $("#amex-select-label").textContent = debit ? "ჩამოიჭრება ამ ანგარიშიდან" : "აირჩიე ანგარიში";
     $("#amex-select-fav").classList.toggle("pig-hidden", !debit || !debit.fav);
     $(".bog-select__value", amexSelect).textContent = debit ? money(debit.balance) : "";
     $("#amex-select-art").classList.toggle("pig-hidden", !debit);
