@@ -1,14 +1,15 @@
 /* Piggy bank v11 — "საიდან შეაგროვებ?" has a Segmented Control:
    სტანდარტულით: accounts, several at once (the round-up comes from the account paid with);
-   ამექსით: AmEx payments, charged to the one account chosen here (the AmEx credit limit is not used).
+   ამექსით: AmEx payments, charged to one account (the AmEx credit limit is not used); it follows the standard choice.
    Components and their behaviour come from bog-ui. */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // mode: "standard" | "amex". The favourite account starts chosen in both, as in the design.
-  var state = { amount: null, mode: "standard", cards: ["c1"], amexDebit: "a1" };
+  // mode: "standard" | "amex". The favourite account starts chosen, as in the design.
+  // amexDebit follows the standard choice (its favourite, else its first account) until the user picks one in the AmEx tab.
+  var state = { amount: null, mode: "standard", cards: ["c1"], amexDebit: "c1" };
 
   /* ---------------- Amount chips (single choice) ---------------- */
   $("#amount-chips").addEventListener("click", function (e) {
@@ -74,8 +75,6 @@
     $(".bog-select__value", amexSelect).textContent = debit ? money(debit.balance) : "";
     $("#amex-select-art").classList.toggle("pig-hidden", !debit);
     if (debit) $("#amex-select-art img").src = debit.media;
-    $("#amex-note").textContent = "ყულაბის თანხა ჩამოიჭრება " + (debit ? debit.label + "-დან" : "არჩეული ანგარიშიდან") +
-      ", AmEx-ზე დამატებით არაფერი დაგერიცხება. ბარათს შემდეგ შეცვლი";
 
     $("#start-next").disabled = !(state.amount && (amex ? debit : any));
   }
@@ -119,6 +118,9 @@
       e.stopPropagation();                   // bog-ui would mark the accounts red; here only the Feedback shows
       if (!chosen.length) { showCardsError(true); return; }
       state.cards = chosen;
+      // the AmEx tab takes the same account: the favourite among those chosen, else the first
+      var fav = chosen.filter(function (v) { return info(cardsPage, v).fav; })[0];
+      state.amexDebit = fav || chosen[0];
       BOG.closeAccountPage(cardsPage);
       renderStart();
     }
