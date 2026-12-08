@@ -130,18 +130,8 @@
     if (state.amex && !state.amexDebit) state.amexDebit = defaultDebit();
     renderStart();
   });
-  // Info sheet: with AmEx off its button adds AmEx; with AmEx on it only closes ("გასაგებია")
-  $(".pig-info-btn").addEventListener("click", function () {
-    $("#amex-confirm").textContent = state.amex ? "გასაგებია" : "დამატება";
-  });
-  $("#amex-confirm").addEventListener("click", function () {
-    if (!state.amex) {
-      state.amex = true;
-      if (!state.amexDebit) state.amexDebit = defaultDebit();
-      renderStart();
-    }
-    BOG.closeSheet($("#amex-sheet"));
-  });
+  // Info sheet: "გასაგებია" only closes it
+  $("#amex-confirm").addEventListener("click", function () { BOG.closeSheet($("#amex-sheet")); });
   amexSelect.addEventListener("change", function (e) {
     state.amexDebit = e.detail.value;
     renderStart();
