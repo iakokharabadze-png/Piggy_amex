@@ -73,17 +73,14 @@
         <!-- Shown once an account is chosen. AmEx is an addition, not an alternative: on / off in the Section header's slot.
              The promise (credit limit untouched) is visible before switching on. -->
         <section class="bog-section pig-hidden" id="amex-section">
-          <header class="bog-section__header pig-header">
-            <div class="bog-section__heading"><h2 class="bog-section__title">AmEx-ითაც შეაგროვე</h2><p class="bog-section__desc">საკრედიტო ლიმიტი არ იხარჯება, თანხა შენი ანგარიშიდან ჩამოიჭრება</p></div>
-          </header>
-          <!-- The AmEx card itself carries the switch: Action Card (card art left, number + name) with the Toggle Switch
+          <!-- The AmEx card itself carries the switch: Action Card (card art left, offer title + promise) with the Toggle Switch
                in its Right Slot (the library card ships only a chevron there); the whole card toggles -->
           <div class="bog-section__content">
             <label class="bog-action-card">
               <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
               <span class="bog-action-card__content">
-                <span class="bog-action-card__title">****6789</span>
-                <span class="bog-action-card__text">American Express Green</span>
+                <span class="bog-action-card__title">AmEx-ითაც შეაგროვე</span>
+                <span class="bog-action-card__text">საკრედიტო ლიმიტი არ იხარჯება, თანხა შენი ანგარიშიდან ჩამოიჭრება</span>
               </span>
               <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="AmEx-ითაც შეაგროვე">
             </label>
