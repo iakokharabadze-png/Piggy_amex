@@ -57,3 +57,5 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 
 /* AmEx section scales from its top edge when it appears / leaves */
 #amex-section, #amex-config { transform-origin: center top; }
+/* Column Action Card: the toggle sits where the library puts the chevron (top right) */
+#amex-section .bog-action-card[data-layout="column"] > .bog-toggle__input { grid-area: chevron; }
