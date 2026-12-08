@@ -125,10 +125,23 @@
     var fav = $(".bog-picker[data-fav]", amexPage);
     return fav ? fav.getAttribute("data-value") : $(".bog-picker[data-value]", amexPage).getAttribute("data-value");
   }
+  // Switching on opens the "AmEx-ის დამატება" sheet first; only "დამატება" turns AmEx on.
+  // Closing the sheet any other way (×, overlay, swipe) puts the toggle back off.
+  var amexConfirmed = false;
   $("#amex-toggle").addEventListener("change", function () {
-    state.amex = this.checked;
-    if (state.amex && !state.amexDebit) state.amexDebit = defaultDebit();
+    if (this.checked) { amexConfirmed = false; BOG.openSheet("amex-sheet", this); return; }
+    state.amex = false;
     renderStart();
+  });
+  $("#amex-confirm").addEventListener("click", function () {
+    amexConfirmed = true;
+    state.amex = true;
+    if (!state.amexDebit) state.amexDebit = defaultDebit();
+    BOG.closeSheet($("#amex-sheet"));
+    renderStart();
+  });
+  $("#amex-sheet").addEventListener("sheetclose", function () {
+    if (!amexConfirmed) renderStart();
   });
   amexSelect.addEventListener("change", function (e) {
     state.amexDebit = e.detail.value;
