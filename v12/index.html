@@ -76,18 +76,17 @@
           <header class="bog-section__header pig-header">
             <div class="bog-section__heading"><h2 class="bog-section__title">AmEx-ითაც შეაგროვე</h2><p class="bog-section__desc">საკრედიტო ლიმიტი არ იხარჯება, თანხა შენი ანგარიშიდან ჩამოიჭრება</p></div>
           </header>
-          <!-- The AmEx card itself carries the switch: List item (card left) + Toggle Switch on the right; the whole row toggles -->
+          <!-- The AmEx card itself carries the switch: Action Card (card art left, number + name) with the Toggle Switch
+               in its Right Slot (the library card ships only a chevron there); the whole card toggles -->
           <div class="bog-section__content">
-            <div class="bog-list">
-              <label class="bog-list-item">
-                <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
-                <span class="bog-list-item__content">
-                  <span class="bog-list-item__label">American Express Green</span>
-                  <span class="bog-list-item__subtitle">****6789</span>
-                </span>
-                <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="AmEx-ითაც შეაგროვე">
-              </label>
-            </div>
+            <label class="bog-action-card">
+              <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
+              <span class="bog-action-card__content">
+                <span class="bog-action-card__title">****6789</span>
+                <span class="bog-action-card__text">American Express Green</span>
+              </span>
+              <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="AmEx-ითაც შეაგროვე">
+            </label>
           </div>
           <!-- Toggle on: the account AmEx round-ups are charged to opens right here (favourite preselected), no sheet -->
           <div class="bog-section__content pig-hidden" id="amex-config">
