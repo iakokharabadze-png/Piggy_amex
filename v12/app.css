@@ -1,0 +1,59 @@
+/* Piggy bank prototype — layout only. Components come from bog-ui. */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--layer-layer-02); font-family: var(--font-family-bog); color: var(--text-primary); }
+
+/* Phone frame on desktop; full screen on a real phone */
+.phone { position: fixed; inset: 0; overflow: hidden; background: var(--layer-layer-01); transform: translateZ(0); }
+@media (min-width: 520px) and (min-height: 700px) {
+  .phone { inset: auto; top: 50%; left: 50%; width: 375px; height: 812px; margin: -406px 0 0 -187.5px; border-radius: 40px; box-shadow: 0 0 0 1px var(--border-alpha-01), 0 24px 64px var(--layer-alpha-02); }
+}
+@media (min-width: 520px) and (max-height: 830px) and (min-height: 700px) {
+  .phone { transform: translateZ(0) scale(calc(100vh / 840px)); }
+}
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--layer-layer-01); transition: transform .32s cubic-bezier(.33,0,.16,1), opacity .32s; }
+.screen[hidden] { display: none; }
+.screen[data-anim="in-right"] { transform: translateX(100%); }
+.screen[data-anim="in-left"] { transform: translateX(-30%); opacity: .6; }
+.screen__body { flex: 1 1 auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--spacing-padding-2x-large); }
+html.bog-sheet-locked .screen__body { overflow: hidden; }
+
+/* No status bar: keep 16px between the top edge and the navigation bar */
+.screen > .bog-navbar,
+.bog-account-page > .bog-navbar,
+.bog-result-page__nav { padding-top: var(--spacing-padding-default); }
+
+.pig-hidden { display: none !important; }
+
+/* Intro: illustration + text, then the amount chips centred under it */
+/* Figma: illustration 150×113, 16 to the title, 8 title→description; the chips are their own section (32 below) */
+.pig-intro { align-items: stretch; gap: var(--spacing-gap-default); }
+.pig-intro .bog-empty { max-width: none; }               /* description spans the full 343 width */
+.pig-intro .bog-illustration { --s: 113px; }             /* 4:3 → 150×113 */
+.bog-chip-group.pig-chips { justify-content: flex-start; gap: var(--spacing-gap-small); }  /* left-aligned rows, 8 apart */
+
+/* Stacked account pickers */
+.pig-pickers { gap: var(--spacing-gap-medium); }
+
+
+/* Section header without a slot hugs its title (Figma SectionHeader Medium: no fixed height) */
+.pig-header { min-height: 0; }
+
+
+/* AmEx sheet: card row, then the reassurance */
+.pig-sheet { display: flex; flex-direction: column; gap: var(--spacing-gap-medium); }
+
+/* Summary: the title hugs its text (no action button) */
+.pig-sum-section > .bog-section__header { min-height: 0; }
+
+/* Terms text */
+.pig-terms p { margin: 0; font-size: var(--body-small-size); line-height: var(--body-small-line-height); color: var(--text-secondary); }
+.pig-terms .bog-section__content { gap: var(--spacing-gap-small); }
+
+/* Card select with several cards: the second card peeks out above the first (two library Card Placeholders) */
+.pig-card-stack { position: relative; display: flex; flex: none; }
+.pig-card-stack__front { position: relative; }
+.pig-card-stack__back { position: absolute; left: 0; top: 0; transform: translateY(-4px) scale(0.84); transform-origin: top center; }
+
+/* AmEx section scales from its top edge when it appears / leaves */
+#amex-section, #amex-config { transform-origin: center top; }
