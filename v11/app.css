@@ -55,5 +55,5 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pig-card-stack__front { position: relative; }
 .pig-card-stack__back { position: absolute; left: 0; top: 0; transform: translateY(-4px) scale(0.84); transform-origin: top center; }
 
-/* AmEx section scales from its top edge when it appears / leaves */
-#amex-section { transform-origin: center top; }
+/* Standard / AmEx content under the Segmented Control: 16 between its blocks, scales from the top when it switches */
+.pig-mode { display: flex; flex-direction: column; gap: var(--spacing-gap-default); transform-origin: center top; }

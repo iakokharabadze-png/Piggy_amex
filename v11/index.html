@@ -52,32 +52,61 @@
         <section class="bog-section">
           <header class="bog-section__header pig-header"><div class="bog-section__heading"><h2 class="bog-section__title">საიდან შეაგროვებ?</h2></div></header>
           <div class="bog-section__content pig-sources">
-            <!-- The one main selector: accounts, several at once, full-screen Account Picker Page -->
-            <div class="bog-select" data-variant="account" data-page="p-cards" id="card-select">
-              <button type="button" class="bog-select__box">
-                <span class="bog-select__text">
-                  <span class="bog-select__label"><span id="card-select-label">აირჩიე ანგარიში</span><span class="bog-select__fav pig-hidden" id="card-select-fav"></span><span class="bog-notification-badge pig-hidden" data-status="neutral" id="card-select-count"></span></span>
-                  <span class="bog-select__value"></span>
-                </span>
-                <!-- Several cards: the second card peeks out behind the first -->
-                <span class="pig-card-stack pig-hidden">
-                  <span class="bog-card-art pig-card-stack__back pig-hidden" data-size="40"><img src="assets/img/card-business.png" alt=""></span>
-                  <span class="bog-card-art pig-card-stack__front" data-size="40"><img src="assets/img/card-visa-sky.png" alt=""></span>
-                </span>
-                <span class="bog-select__chevron"></span>
-              </button>
+            <!-- Standard / AmEx: the Segmented Control switches what is collected from -->
+            <div class="bog-segmented" role="radiogroup" aria-label="საიდან შეაგროვებ?" id="source-mode">
+              <button class="bog-segment" role="radio" aria-checked="true" data-mode="standard">სტანდარტულით</button>
+              <button class="bog-segment" role="radio" aria-checked="false" data-mode="amex">ამექსით</button>
+            </div>
+
+            <!-- Standard: accounts, several at once, full-screen Account Picker Page -->
+            <div class="pig-mode" id="mode-standard">
+              <div class="bog-select" data-variant="account" data-page="p-cards" id="card-select">
+                <button type="button" class="bog-select__box">
+                  <span class="bog-select__text">
+                    <span class="bog-select__label"><span id="card-select-label">აირჩიე ანგარიში</span><span class="bog-select__fav pig-hidden" id="card-select-fav"></span><span class="bog-notification-badge pig-hidden" data-status="neutral" id="card-select-count"></span></span>
+                    <span class="bog-select__value"></span>
+                  </span>
+                  <!-- Several cards: the second card peeks out behind the first -->
+                  <span class="pig-card-stack pig-hidden">
+                    <span class="bog-card-art pig-card-stack__back pig-hidden" data-size="40"><img src="assets/img/card-business.png" alt=""></span>
+                    <span class="bog-card-art pig-card-stack__front" data-size="40"><img src="assets/img/card-visa-sky.png" alt=""></span>
+                  </span>
+                  <span class="bog-select__chevron"></span>
+                </button>
+                <p class="bog-select__message">სხვა ვალუტით გადახდისას ყულაბაში გადასარიცხი თანხა ლარში დაკონვერტირდება</p>
+              </div>
+            </div>
+
+            <!-- AmEx: the credit limit note, the AmEx card, and the one account its round-ups are charged to -->
+            <div class="pig-mode pig-hidden" id="mode-amex">
+              <div class="bog-feedback" data-status="info">
+                <div class="bog-feedback__text">
+                  <p class="bog-feedback__title">საკრედიტო ლიმიტი არ იხარჯება</p>
+                  <p class="bog-feedback__desc" id="amex-note"></p>
+                </div>
+              </div>
+              <div class="bog-list">
+                <div class="bog-list-item">
+                  <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
+                  <span class="bog-list-item__content">
+                    <span class="bog-list-item__label">American Express Green</span>
+                    <span class="bog-list-item__subtitle">****6789</span>
+                  </span>
+                </div>
+              </div>
+              <div class="bog-select" data-variant="account" data-page="p-amex-accounts" id="amex-select">
+                <button type="button" class="bog-select__box">
+                  <span class="bog-select__text">
+                    <span class="bog-select__label"><span id="amex-select-label">აირჩიე ანგარიში</span><span class="bog-select__fav pig-hidden" id="amex-select-fav"></span></span>
+                    <span class="bog-select__value"></span>
+                  </span>
+                  <span class="bog-card-art pig-hidden" data-size="40" id="amex-select-art"><img src="assets/img/card-visa-sky.png" alt=""></span>
+                  <span class="bog-select__chevron"></span>
+                </button>
+                <p class="bog-select__message">სხვა ვალუტით გადახდისას ყულაბაში გადასარიცხი თანხა ლარში დაკონვერტირდება</p>
+              </div>
             </div>
           </div>
-        </section>
-
-        <!-- Shown once an account is chosen: AmEx on / off sits in the Section header's slot.
-             Switching on opens the explanation sheet, switching off removes AmEx.
-             With AmEx on, each round-up is charged to whichever selected account has enough money -->
-        <section class="bog-section pig-hidden" id="amex-section">
-          <header class="bog-section__header pig-header">
-            <div class="bog-section__heading"><h2 class="bog-section__title">AmEx-ითაც შეაგროვე</h2><p class="bog-section__desc">ყულაბა შეივსება, AmEx-ის საკრედიტო ლიმიტი კი არ დაიხარჯება</p></div>
-            <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="AmEx-ითაც შეაგროვე">
-          </header>
         </section>
       </main>
     </div>
@@ -150,30 +179,63 @@
     </footer>
   </div>
 
-  <!-- ============ AmEx-ის დამატება (Bottom Sheet) ============ -->
-  <div class="bog-sheet" id="amex-sheet" hidden>
-    <div class="bog-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="amex-sheet-title">
-      <header class="bog-sheet__nav">
-        <div class="bog-sheet__heading">
-          <h2 class="bog-sheet__title" id="amex-sheet-title">AmEx-ის დამატება</h2>
-          <p class="bog-sheet__desc">AmEx-ით გადახდისას ყულაბაში იმავე თანხას გადავრიცხავთ</p>
-        </div>
-      </header>
-      <div class="bog-sheet__content pig-sheet">
-        <dl class="bog-summary">
-          <div class="bog-summary__item"><dt class="bog-summary__title">American Express Green</dt><dd class="bog-summary__value">****6789</dd><dd class="bog-summary__slot"><span class="bog-card-art" data-size="32"><img src="assets/img/card-amex-green.png" alt=""></span></dd></div>
-        </dl>
-        <div class="bog-feedback" data-status="info">
-          <div class="bog-feedback__text">
-            <p class="bog-feedback__title">საკრედიტო ლიმიტი არ იხარჯება</p>
-            <p class="bog-feedback__desc" id="amex-sheet-note">ყულაბის თანხა ჩამოიჭრება არჩეული ანგარიშებიდან, რომელზეც საკმარისი თანხაა. AmEx-ზე დამატებით არაფერი დაგერიცხება</p>
+  <!-- ============ საიდან ჩარიცხავ? · AmEx (Account Picker Page, one account) ============ -->
+  <div class="bog-account-page" id="p-amex-accounts" hidden role="dialog" aria-modal="true" aria-label="საიდან ჩარიცხავ?">
+    <header class="bog-navbar" data-background>
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="უკან" data-page-close><span class="bog-icon" data-icon="chevron-left"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">საიდან ჩარიცხავ?</h1></div>
+      </div>
+    </header>
+    <div class="bog-account-page__body">
+      <main class="bog-section-page">
+        <section class="bog-section">
+          <header class="bog-section__header pig-header"><div class="bog-section__heading"><h2 class="bog-section__title">აირჩიე ანგარიში</h2><p class="bog-section__desc">სხვა ვალუტით გადახდისას ყულაბაში ჩასარიცხი თანხა ლარში დაკონვერტირდება</p></div></header>
+          <div class="bog-section__content pig-pickers">
+            <div class="bog-picker" data-value="a1" data-label="Multi-currency Account" data-balance="2,000.00 ₾" data-fav data-media="assets/img/card-visa-sky.png">
+              <div class="bog-picker__box" role="button" tabindex="0">
+                <div class="bog-picker__head">
+                  <div class="bog-picker__info">
+                    <span class="bog-picker__title">Multi-currency Account<span class="bog-picker__fav"></span></span>
+                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">2,000.00</span><span class="bog-amount__currency">₾</span></div></div>
+                  </div>
+                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-visa-sky.png" alt=""></span>
+                </div>
+                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">200.00</span>₾</span><span class="bog-amount__balance" data-active><span class="bog-amount__num">28.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
+              </div>
+            </div>
+            <div class="bog-picker" data-value="a2" data-label="GE31BG.....3214" data-balance="40.00 ₾" data-media="assets/img/card-multi.png">
+              <div class="bog-picker__box" role="button" tabindex="0">
+                <div class="bog-picker__head">
+                  <div class="bog-picker__info">
+                    <span class="bog-picker__title">GE31BG0000000000003214</span>
+                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">40.00</span><span class="bog-amount__currency">₾</span></div></div>
+                  </div>
+                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-multi.png" alt=""></span>
+                </div>
+                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">200.00</span>₾</span><span class="bog-amount__balance" data-active><span class="bog-amount__num">28.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
+              </div>
+            </div>
+            <div class="bog-picker" data-value="a3" data-label="GE21BG.....7781" data-balance="0.00 ₾" data-media="assets/img/card-fan10.png">
+              <div class="bog-picker__box" role="button" tabindex="0">
+                <div class="bog-picker__head">
+                  <div class="bog-picker__info">
+                    <span class="bog-picker__title">GE21BG0000000000007781</span>
+                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">0.00</span><span class="bog-amount__currency">₾</span></div></div>
+                  </div>
+                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-fan10.png" alt=""></span>
+                </div>
+                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">200.00</span>₾</span><span class="bog-amount__balance" data-active><span class="bog-amount__num">28.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="bog-sheet__bar">
-        <button class="bog-btn" data-type="primary" data-width="fill" id="amex-confirm">დამატება</button>
-      </div>
+        </section>
+      </main>
     </div>
+    <footer class="bog-stickybar">
+      <div class="bog-stickybar__buttons"><button class="bog-btn" data-type="primary" data-width="fill" data-page-choose>არჩევა</button></div>
+      <span class="bog-stickybar__home"></span>
+    </footer>
   </div>
 
 </div>
