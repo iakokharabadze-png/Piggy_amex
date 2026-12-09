@@ -62,7 +62,8 @@
     $("#amex-select-art").classList.toggle("pig-hidden", !debit);
     if (debit) $("#amex-select-art img").src = debit.media;
 
-    $("#start-next").disabled = !(state.amount && any && (!state.amex || debit));
+    // Enabled once an amount is chosen and there is a source: debit cards, or AmEx (with its debit account)
+    $("#start-next").disabled = !(state.amount && (any || state.amex) && (!state.amex || debit));
   }
 
   // In: fade + scale up from 0.95; out: fade + scale down. No motion with reduced motion.
