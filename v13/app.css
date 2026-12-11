@@ -123,3 +123,10 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 
 /* Transfer page: section headers hug their title (no 42px title+description height) */
 .ss-header { min-height: 0; }
+
+/* Demo time-skip between activation and the surprise (prototype only) */
+.proto-skip { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-gap-small); padding: var(--spacing-padding-large); text-align: center; background: var(--layer-inverse-01); opacity: 0; transition: opacity .6s ease; }
+.proto-skip[data-in] { opacity: 1; }
+.proto-skip[hidden] { display: none; }
+.proto-skip__title { margin: 0; color: var(--text-white-primary); font-size: var(--title-large-size); line-height: var(--title-large-line-height); font-weight: var(--title-large-weight); }
+.proto-skip__text { margin: 0; color: var(--text-white-secondary); font-size: var(--body-medium-size); line-height: var(--body-medium-line-height); }

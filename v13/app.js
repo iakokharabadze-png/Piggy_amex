@@ -52,12 +52,14 @@
   });
   function turnOn() {
     state.on = true;
+    // Success on the dashboard first, then the surprise pops up (demo: the weeks of card payments are skipped, no push)
     renderHome();
     goHome();
+    $("#s-home .screen__body").scrollTop = 0;
     BOG.toast({ status: "positive", title: "სიურპრიზის ყულაბა", text: "სიურპრიზის ყულაბა წარმატებით გააქტიურდა" });
     demoState();
-    // Demo: skip the weeks of card payments so the flow goes on to the push and the surprise without a break
-    setTimeout(fillToGoal, 2200);
+    // After the success: fade to black, "a few weeks later", fade back into the app with the surprise open
+    setTimeout(timeSkip, 2500);
   }
   $("#setup-on").addEventListener("click", function () {
     var btn = this;
@@ -71,6 +73,18 @@
     setTimeout(function () { btn.removeAttribute("data-state"); BOG.closeSheet("activate-sheet"); turnOn(); }, 600);
   });
   $("#sheet-edit").addEventListener("click", function () { BOG.closeSheet("activate-sheet"); setTimeout(function () { show("s-setup"); }, 250); });
+
+  var skip = $("#time-skip");
+  function timeSkip() {
+    $$(".bog-toast-region .bog-feedback__close").forEach(function (b) { b.click(); });
+    skip.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { skip.setAttribute("data-in", ""); }); });
+    setTimeout(function () {
+      fillToGoal(true); renderHome(); demoState(); openReveal();
+      skip.removeAttribute("data-in");
+      setTimeout(function () { skip.hidden = true; }, 600);
+    }, 3000);
+  }
 
   /* ---------------- Home ---------------- */
   function renderHome() {
@@ -90,6 +104,7 @@
     var act = $("#h-activate"); if (act) act.classList.toggle("ss-hidden", state.on);
   }
 
+  var quiet = false; // true while the demo fills the piggy bank silently
   function pay(n) {
     if (!state.on) { BOG.toast({ status: "info", title: "ჯერ ჩართე სიურპრიზის ყულაბა" }); return; }
     var becameReady = false;
@@ -103,7 +118,7 @@
       if (!state.ready && state.saved >= state.goal) { state.ready = true; becameReady = true; }
     }
     renderHome();
-    if (becameReady) {
+    if (becameReady && !quiet) {
       if (stack[stack.length - 1] !== "s-home") goHome();
       var body = $("#s-home .screen__body");
       setTimeout(function () { body.scrollTo({ top: Math.max(0, $("#h-surprise").offsetTop - 160), behavior: "smooth" }); }, 100);
@@ -241,11 +256,13 @@
     if (state.ready) { goHome(); return; }
     fillToGoal();
   });
-  function fillToGoal() {
+  function fillToGoal(silent) {
     if (!state.on || state.ready) return;
+    quiet = !!silent;
     var guard = 0;
     while (state.saved < state.goal - 1.2 && guard++ < 3000) pay(1);
     while (!state.ready && guard++ < 3100) pay(1);
+    quiet = false;
   }
 
   // On a phone the panel is hidden: the Pay action item stands in for a month of card payments

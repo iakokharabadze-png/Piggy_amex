@@ -6,9 +6,9 @@
 <title>სიურპრიზის ყულაბა — v13</title>
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="../assets/bog-ui/bog-ui.css">
-<link rel="stylesheet" href="app.css?v=32">
+<link rel="stylesheet" href="app.css?v=34">
 <script src="../assets/bog-ui/bog-ui.js" defer></script>
-<script src="app.js?v=32" defer></script>
+<script src="app.js?v=36" defer></script>
 </head>
 <body>
 
@@ -42,6 +42,13 @@
     </span>
     <span class="bog-list-item__end ss-push__time"><span class="bog-list-item__value-sub">ახლა</span></span>
   </button>
+
+  <!-- Demo time-skip (prototype only, not product UI): after the activation success the screen goes dark,
+       says time has passed and the piggy bank has filled up, then the customer opens the app again -->
+  <div class="proto-skip" id="time-skip" hidden aria-live="polite">
+    <p class="proto-skip__title">რამდენიმე კვირის შემდეგ…</p>
+    <p class="proto-skip__text">ყულაბა შეივსო. მომხმარებელი ისევ შედის აპში</p>
+  </div>
 
   <!-- ============ 1. ჩართვა (ერთხელ) ============ -->
   <section class="screen" id="s-setup" hidden>
