@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>სიურპრიზის ყულაბა — v13</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../assets/bog-ui/bog-ui.css">
+<link rel="stylesheet" href="app.css?v=32">
+<script src="../assets/bog-ui/bog-ui.js" defer></script>
+<script src="app.js?v=32" defer></script>
+</head>
+<body>
+
+<!-- Prototype control (outside the phone): simulate card payments -->
+<aside class="proto-panel" aria-label="დემო">
+  <p class="proto-panel__label">დემო: მომხმარებელი</p>
+  <div class="bog-segmented" data-size="small" role="radiogroup" aria-label="მომხმარებლის სქესი" id="demo-gender">
+    <button class="bog-segment" role="radio" aria-checked="true" data-gender="f">ქალი</button>
+    <button class="bog-segment" role="radio" aria-checked="false" data-gender="m">კაცი</button>
+  </div>
+  <p class="proto-panel__label">დემო: ბარათით გადახდა</p>
+  <p class="proto-panel__hint">ყოველ გადახდაზე პატარა თანხა ფარულად გადაიდება. ზღვარს რომ მიაღწევს, მთავარ ეკრანზე სიურპრიზი გამოჩნდება.</p>
+  <button class="bog-btn" data-type="secondary" data-size="small" data-width="fill" id="demo-pay1">1 გადახდა</button>
+  <button class="bog-btn" data-type="secondary" data-size="small" data-width="fill" id="demo-pay5">50 გადახდა</button>
+  <button class="bog-btn" data-type="primary" data-size="small" data-width="fill" id="demo-ready">პირდაპირ სიურპრიზამდე</button>
+  <button class="bog-btn" data-type="secondary" data-size="small" data-width="fill" id="demo-open">მობაილ ბანკში შესვლა</button>
+  <button class="bog-btn" data-type="ghost" data-size="small" data-width="fill" id="demo-reset">თავიდან დაწყება</button>
+  <p class="proto-panel__hint" id="demo-state">ჯერ ჩართე სიურპრიზის ყულაბა.</p>
+</aside>
+
+<div class="phone bog-sheet-host">
+
+  <!-- Push notification. It is OS UI, so bog-ui has no Push component: built from List Item + Media Square
+       (app icon = Logo library "Bank Of Georgia / Logo_On Contrast"); .ss-push only places and frames it -->
+  <button type="button" class="bog-list-item ss-push" id="push" hidden aria-live="polite">
+    <span class="bog-media-square" data-size="40"><img src="assets/img/bog-app-icon.svg" alt="საქართველოს ბანკი"></span>
+    <span class="bog-list-item__content">
+      <span class="bog-list-item__subtitle">საქართველოს ბანკი</span>
+      <span class="bog-list-item__label">შენთვის სიურპრიზი გვაქვს 🎁</span>
+      <span class="bog-list-item__secondary">ისე დაზოგე, რომ ვერც შეამჩნიე. ეს თანხა შენია — გაანებივრე თავი!</span>
+    </span>
+    <span class="bog-list-item__end ss-push__time"><span class="bog-list-item__value-sub">ახლა</span></span>
+  </button>
+
+  <!-- ============ 1. ჩართვა (ერთხელ) ============ -->
+  <section class="screen" id="s-setup" hidden>
+    <header class="bog-navbar">
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="უკან" data-to="s-home"><span class="bog-icon" data-icon="chevron-left"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">სიურპრიზის ყულაბა</h1></div>
+        <div class="bog-navbar__actions"><button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="ჩატი"><span class="bog-icon" data-icon="chat"></span></button></div>
+      </div>
+    </header>
+    <div class="screen__body">
+      <section class="bog-hero">
+        <div class="bog-hero__content">
+          <span class="bog-illustration" data-size="96"><img src="assets/img/ds-gift.svg" alt=""></span>
+          <div class="bog-hero__text">
+            <h1 class="bog-hero__title">დაზოგე ისე, რომ ვერც შეამჩნიო</h1>
+            <p class="bog-hero__desc">ყოველ გადახდაზე ცოტას გადავდებთ და სიურპრიზად დაგიბრუნებთ.</p>
+          </div>
+        </div>
+      </section>
+
+      <main class="bog-section-page">
+        <section class="bog-section" data-size="small">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">რამდენი გადავდოთ?</h2></div></header>
+          <div class="bog-section__content" style="gap: var(--spacing-gap-small)">
+            <div class="bog-segmented" role="radiogroup" aria-label="რამდენი გადავდოთ" id="rule-switch">
+              <button class="bog-segment" role="radio" aria-checked="true" data-rule="round">ხურდა</button>
+              <button class="bog-segment" role="radio" aria-checked="false" data-rule="fixed">1 ₾</button>
+              <button class="bog-segment" role="radio" aria-checked="false" data-rule="percent">3%</button>
+            </div>
+            <p class="ss-hint" id="rule-hint">ხურდას გადავდებთ: 4.60 ₾-ის გადახდისას 5.00 ₾-მდე დავამრგვალებთ და 0.40 ₾ ყულაბაში წავა.</p>
+          </div>
+        </section>
+
+        <section class="bog-section" data-size="small">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">როდის გაგახაროთ?</h2></div></header>
+          <div class="bog-section__content" style="gap: var(--spacing-gap-small)">
+            <div class="bog-segmented" role="radiogroup" aria-label="როდის გაგახაროთ" id="goal-switch">
+              <button class="bog-segment" role="radio" aria-checked="true" data-goal="200">200 ₾</button>
+              <button class="bog-segment" role="radio" aria-checked="false" data-goal="300">300 ₾</button>
+              <button class="bog-segment" role="radio" aria-checked="false" data-goal="500">500 ₾</button>
+            </div>
+            <p class="ss-hint">მინიმალური თანხა 200 ₾. როცა დაგროვდება, შეტყობინებას გამოგიგზავნით.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="bog-stickybar">
+      <div class="bog-stickybar__buttons"><button class="bog-btn" data-type="primary" data-width="fill" id="setup-on">ჩართვა</button></div>
+      <span class="bog-stickybar__home"></span>
+    </footer>
+  </section>
+
+  <!-- ============ 1a. სწრაფი ჩართვა (Bottom Sheet from the home Banner, defaults pre-set) ============ -->
+  <div class="bog-sheet" id="activate-sheet" hidden>
+    <div class="bog-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="activate-title">
+      <header class="bog-sheet__nav">
+        <div class="bog-sheet__heading">
+          <h2 class="bog-sheet__title" id="activate-title">სიურპრიზის ყულაბა</h2>
+          <p class="bog-sheet__desc">ყოველ ბარათით გადახდაზე ხურდას ჩუმად გადავდებთ. დაგროვილ თანხას სიურპრიზად დაგიბრუნებთ.</p>
+        </div>
+      </header>
+      <div class="bog-sheet__content">
+        <!-- Surprise hook: DS gift illustration (Promo Bottom Sheet is not in bog-ui yet) -->
+        <div class="ss-sheet-hero"><span class="bog-illustration" data-size="96"><img src="assets/img/ds-gift.svg" alt=""></span></div>
+        <div class="bog-list">
+          <div class="bog-list-item">
+            <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon: url(assets/icons/round-up.svg)"></span></span>
+            <span class="bog-list-item__content"><span class="bog-list-item__label">ხურდის დამრგვალება</span><span class="bog-list-item__secondary">4.60 ₾-ის გადახდისას 0.40 ₾ გადაიდება</span></span>
+          </div>
+          <div class="bog-list-item">
+            <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon: url(assets/icons/eye-off.svg)"></span></span>
+            <span class="bog-list-item__content"><span class="bog-list-item__label">თანხა სიურპრიზამდე დამალულია</span><span class="bog-list-item__secondary">მაგრამ შენია: ნახავ და გამოიტან, როცა გინდა</span></span>
+          </div>
+          <div class="bog-list-item">
+            <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon: url(assets/icons/pause.svg)"></span></span>
+            <span class="bog-list-item__content"><span class="bog-list-item__label">გააჩერებ, როცა გინდა</span><span class="bog-list-item__secondary">საკომისიო არ არის</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="bog-sheet__bar">
+        <button class="bog-btn" data-type="primary" data-width="fill" id="sheet-on">ჩართვა</button>
+        <button class="bog-btn" data-type="text-primary" id="sheet-edit">პარამეტრების შეცვლა</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2. მთავარი (Figma: SuperApp Dashboard, 12124:51007) ============ -->
+  <section class="screen" id="s-home">
+    <header class="bog-navbar">
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="QR სკანერი"><span class="bog-icon" style="--icon: url(assets/fig/qr.svg)"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">მთავარი</h1></div>
+        <div class="bog-navbar__actions">
+          <!-- Surprise shortcut: the DS gift illustration left of Search, shown only while a surprise is waiting -->
+          <a class="ss-nav-gift ss-hidden" href="#" id="h-nav-gift" aria-label="ნახე შენი სიურპრიზი"><span class="bog-illustration" data-size="32"><img src="assets/img/ds-gift.svg" alt=""></span></a>
+          <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="ძებნა"><span class="bog-icon" data-icon="search-16"></span></button>
+          <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="ჩატი"><span class="bog-icon" data-icon="chat"></span></button>
+        </div>
+      </div>
+    </header>
+    <div class="screen__body">
+      <!-- Stories: Story Cover is not in bog-ui yet (stand-in in app.css) -->
+      <div class="ss-stories" aria-label="სთორები">
+        <a class="ss-story" href="#"><img src="assets/img/story1.png" alt="Plus ბარათი"></a>
+        <a class="ss-story" href="#"><img src="assets/img/story2.png" alt="5x Plus"></a>
+        <a class="ss-story" href="#"><img src="assets/img/story3.png" alt="2x MR"></a>
+        <a class="ss-story" href="#"><img src="assets/img/story4.png" alt="-20%"></a>
+      </div>
+
+      <!-- Dashboard Accordion: available amount + eye -->
+      <div class="ss-available">
+        <div class="ss-available__text">
+          <p class="ss-available__label">ხელმისაწვდომი თანხა</p>
+          <p class="ss-available__value"><span data-bind="balance">100.00</span> ₾</p>
+        </div>
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="თანხის დამალვა"><span class="bog-icon" data-icon="eye-hidden"></span></button>
+      </div>
+
+      <!-- Hero / Account Section: not in bog-ui yet; Account Card stand-in built from Card art + Amount -->
+      <div class="ss-account">
+        <div class="ss-account__card">
+          <div class="ss-account__top">
+            <span class="bog-card-art" data-size="40"><img src="assets/fig/card-sky.png" alt="MC Standard Tbilisi Sky"></span>
+            <img class="ss-account__badge" src="assets/fig/mastercard.svg" alt="Mastercard">
+          </div>
+          <div class="ss-account__info">
+            <span class="ss-account__name">Account Name</span>
+            <div class="bog-amount" data-size="large"><div class="bog-amount__main"><span class="bog-amount__value" data-bind="balance">100.00</span><span class="bog-amount__currency">₾</span></div></div>
+          </div>
+          <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">970.29</span>₾</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
+        </div>
+        <div class="bog-action-items">
+          <div class="bog-action-item" data-type="primary">
+            <button type="button" class="bog-action-item__main" id="h-pay"><span class="bog-action-item__circle"><span class="bog-icon" style="--icon: url(assets/fig/utility.svg)"></span></span><span class="bog-action-item__label">გადახდა</span></button>
+          </div>
+          <div class="bog-action-item" data-type="primary">
+            <button type="button" class="bog-action-item__main"><span class="bog-action-item__circle"><span class="bog-icon" style="--icon: url(assets/fig/transfer-own.svg)"></span></span><span class="bog-action-item__label">საკუთარ ანგარიშზე</span></button>
+          </div>
+          <div class="bog-action-item" data-type="primary">
+            <button type="button" class="bog-action-item__main"><span class="bog-action-item__circle"><span class="bog-icon" style="--icon: url(assets/fig/transfer-other.svg)"></span></span><span class="bog-action-item__label">სხვასთან გადარიცხვა</span></button>
+          </div>
+        </div>
+      </div>
+
+      <main class="bog-section-page ss-sections">
+        <!-- Activation: Banner shown until the piggy bank is turned on; opens the setup screen -->
+        <a class="bog-banner" href="#" id="h-activate">
+          <span class="bog-banner__text">
+            <span class="bog-banner__title">სიურპრიზის ყულაბა</span>
+            <span class="bog-banner__desc">ყოველი გადახდის ხურდა — სიურპრიზად შენთვის</span>
+          </span>
+          <span class="bog-banner__media"><img src="assets/img/ds-gift.svg" alt=""></span>
+          <span class="bog-banner__actions"><span class="bog-btn" data-type="primary" data-size="small">ჩართვა</span></span>
+          <button class="bog-banner__close" aria-label="დახურვა"></button>
+        </a>
+
+        <!-- Surprise: appears only when the hidden piggy bank reaches the goal -->
+        <div class="bog-action-card ss-hidden" id="h-surprise" role="group" aria-label="სიურპრიზი">
+          <span class="bog-illustration" data-size="40"><img src="assets/img/ds-gift.svg" alt=""></span>
+          <span class="bog-action-card__content">
+            <span class="bog-action-card__title">ნახე შენი სიურპრიზი</span>
+            <span class="bog-action-card__text"><span data-bind="saved">0.00</span> ₾</span>
+            <span class="bog-action-card__extra"><button type="button" class="bog-btn" data-type="primary" data-size="small" id="h-transfer">გადარიცხვა</button></span>
+          </span>
+        </div>
+
+        <!-- ლოიალურობა -->
+        <section class="bog-section ss-box">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">ლოიალურობა</h2></div></header>
+          <div class="bog-list" data-divider>
+            <a class="bog-list-item" href="#">
+              <span class="bog-media-circle" data-size="40"><img src="assets/fig/plus.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">PLUS ქულები</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">52,000 PLUS</span><span class="bog-list-item__value-sub">367.65 ₾</span></span>
+            </a>
+            <a class="bog-list-item" href="#">
+              <span class="bog-media-circle" data-size="40"><img src="assets/fig/mr.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">MR ქულები</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">1,600 MR</span><span class="bog-list-item__value-sub">24.58 ₾</span></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- პროდუქტები შენთვის: Text Image Card is not in bog-ui yet (stand-in in app.css) -->
+        <section class="bog-section">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">პროდუქტები შენთვის</h2></div></header>
+          <div class="ss-offers">
+            <a class="ss-offer" href="#">
+              <span class="ss-offer__top"><span class="bog-illustration" data-size="56"><img src="assets/fig/limit.svg" alt=""></span><span class="ss-offer__close" aria-hidden="true"><span class="bog-icon" data-icon="close-12"></span></span></span>
+              <span class="ss-offer__title">წინასწარ ნახეთ თქვენი საკრედიტო შესაძლებლობები</span>
+              <span class="ss-offer__accent">გადამოწმება</span>
+            </a>
+            <a class="ss-offer" href="#">
+              <span class="ss-offer__top"><span class="bog-illustration" data-size="56"><img src="assets/fig/loan-offer.svg" alt=""></span><span class="ss-offer__close" aria-hidden="true"><span class="bog-icon" data-icon="close-12"></span></span></span>
+              <span class="ss-offer__title">სამომხმარებლო სესხი</span>
+              <span class="ss-offer__caption">ეფექტური 19%-დან</span>
+              <span class="ss-offer__accent">75,000.00 GEL</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Monthly Budget -->
+        <section class="bog-section">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">Monthly Budget</h2></div></header>
+          <div class="bog-section__content">
+            <div class="bog-list">
+              <a class="bog-list-item" href="#">
+                <span class="bog-list-item__content"><span class="bog-list-item__label">Unspent</span><span class="bog-list-item__secondary">Total monthly budget</span></span>
+                <span class="bog-list-item__end"><span class="bog-list-item__value">1,455.00 ₾</span><span class="bog-list-item__value-sub">3,000.00 ₾</span></span>
+              </a>
+            </div>
+            <div class="bog-budget-group ss-budgets">
+              <a class="bog-budget" href="#" data-type="outlined" style="--value:7%"><span class="bog-budget__head"><span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon: url(assets/fig/food.svg)"></span></span><span class="bog-budget__text"><span class="bog-budget__title">Food</span></span></span><span class="bog-budget__bar"></span><span class="bog-budget__amounts"><span>50.45 ₾</span><span>700.00 ₾</span></span></a>
+              <a class="bog-budget" href="#" data-type="outlined" style="--value:7%"><span class="bog-budget__head"><span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon: url(assets/fig/grocery.svg)"></span></span><span class="bog-budget__text"><span class="bog-budget__title">Groceries</span></span></span><span class="bog-budget__bar"></span><span class="bog-budget__amounts"><span>50.45 ₾</span><span>700.00 ₾</span></span></a>
+              <a class="bog-budget" href="#" data-type="outlined" style="--value:7%"><span class="bog-budget__head"><span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon: url(assets/fig/transport.svg)"></span></span><span class="bog-budget__text"><span class="bog-budget__title">ტრანსპორტი</span></span></span><span class="bog-budget__bar"></span><span class="bog-budget__amounts"><span>50.45 ₾</span><span>700.00 ₾</span></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ბოლო ტრანზაქციები: new demo payments land in "დღეს", then the Figma history -->
+        <section class="bog-section">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">ბოლო ტრანზაქციები</h2></div></header>
+          <div class="bog-section__content">
+            <div class="bog-list-group ss-hidden" id="h-today">
+              <div class="bog-list-group__header"><span>დღეს</span></div>
+              <div class="bog-list" id="h-transactions"></div>
+            </div>
+            <div class="bog-list-group">
+              <div class="bog-list-group__header"><span>აგვისტო 23, 2023</span></div>
+              <div class="bog-list">
+                <a class="bog-list-item" href="#"><span class="bog-media-circle" data-size="40"><img src="assets/fig/nikora.png" alt=""></span><span class="bog-list-item__content"><span class="bog-list-item__label">ნიკორა, თბილისი, მაჭავარიანის ქუჩა</span><span class="bog-list-item__secondary">სუპერმარკეტები</span></span><span class="bog-list-item__end"><span class="bog-list-item__value">-1.45 ₾</span><span class="bog-list-item__value-sub">+34 PLUS ქულა</span></span></a>
+                <a class="bog-list-item" href="#"><span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon: url(assets/fig/payment.svg)"></span></span><span class="bog-list-item__content"><span class="bog-list-item__label">გიორგი გიორგაძე</span><span class="bog-list-item__secondary">ჩარიცხვა</span></span><span class="bog-list-item__end"><span class="bog-list-item__value ss-positive">+125.00 ₾</span></span></a>
+                <a class="bog-list-item" href="#"><span class="bog-media-circle" data-size="40"><img src="assets/fig/spar.png" alt=""></span><span class="bog-list-item__content"><span class="bog-list-item__label">სპარი, თბილისი, ვარკეთილი 3, 4 მკრ.</span><span class="bog-list-item__secondary">სუპერმარკეტები</span></span><span class="bog-list-item__end"><span class="bog-list-item__value">-1.45 ₾</span><span class="bog-list-item__value-sub">+34 PLUS ქულა</span></span></a>
+              </div>
+            </div>
+            <div class="bog-list-group">
+              <div class="bog-list-group__header"><span>აგვისტო 22, 2023</span></div>
+              <div class="bog-list">
+                <a class="bog-list-item" href="#"><span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon: url(assets/fig/payment.svg)"></span></span><span class="bog-list-item__content"><span class="bog-list-item__label">გიორგი გიორგაძე</span><span class="bog-list-item__secondary">ჩარიცხვა</span></span><span class="bog-list-item__end"><span class="bog-list-item__value ss-positive">+125.00 ₾</span></span></a>
+                <a class="bog-list-item" href="#"><span class="bog-media-circle" data-size="40"><img src="assets/fig/nikora.png" alt=""></span><span class="bog-list-item__content"><span class="bog-list-item__label">ნიკორა, თბილისი, მაჭავარიანის ქუჩა</span><span class="bog-list-item__secondary">სუპერმარკეტები</span></span><span class="bog-list-item__end"><span class="bog-list-item__value">-1.45 ₾</span><span class="bog-list-item__value-sub">+34 PLUS ქულა</span></span></a>
+              </div>
+            </div>
+            <a class="bog-btn" data-type="secondary" data-size="medium" data-width="fill" href="#">ყველას ნახვა</a>
+          </div>
+        </section>
+
+        <!-- მოირგე მთავარი გვერდი -->
+        <a class="bog-action-card" href="#">
+          <span class="bog-illustration" data-size="56"><img src="assets/fig/settings-ill.svg" alt=""></span>
+          <span class="bog-action-card__content"><span class="bog-action-card__title">მოირგე მთავარი გვერდი</span><span class="bog-action-card__text">შეგიძლია შენი პროდუქტები დამალო ან გამოაჩინო</span></span>
+          <span class="bog-action-card__chevron"></span>
+        </a>
+      </main>
+    </div>
+    <nav class="bog-tabbar ss-tabbar" aria-label="მთავარი მენიუ">
+      <div class="bog-tabbar__bar">
+        <a class="bog-tabbar__item" href="#" data-page="home" aria-current="page">მთავარი</a>
+        <a class="bog-tabbar__item" href="#" data-page="my-space">პროდუქტები</a>
+        <a class="bog-tabbar__item" href="#" data-page="payments">გადახდა</a>
+        <a class="bog-tabbar__item" href="#" data-page="offers">შეთავაზებები</a>
+        <a class="bog-tabbar__item" href="#" data-page="hub">ჰაბი</a>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ============ 3. სიურპრიზი ============ -->
+  <section class="screen" id="s-reveal" hidden>
+    <section class="bog-result-page" style="flex:1">
+      <header class="bog-result-page__nav">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="დახურვა" data-to="s-home"><span class="bog-icon" data-icon="close"></span></button>
+      </header>
+      <div class="bog-result-page__main">
+        <div class="bog-result" data-status="custom">
+          <div class="bog-result__visual"><span class="bog-illustration ss-gift" data-size="128"><img src="assets/img/ds-gift.svg" alt=""></span></div>
+          <div class="bog-result__text">
+            <h2 class="bog-result__title">დროა, საკუთარ თავს საჩუქარი აჩუქო</h2>
+          </div>
+          <div class="bog-result__amount">
+            <p class="bog-result__amount-title">ისე დაზოგე, რომ ვერც შეამჩნიე</p>
+            <div class="bog-amount" data-size="large" data-align="center"><div class="bog-amount__main"><span class="bog-amount__value" id="r-amount">0.00</span><span class="bog-amount__currency">₾</span></div></div>
+            <p class="bog-result__support" id="r-support">0 გადახდიდან</p>
+          </div>
+          <!-- Quote is not in bog-ui yet: stand-in in app.css -->
+          <figure class="ss-quote">
+            <blockquote class="ss-quote__text" id="r-quote">„საკუთარი თავის სიყვარული მთელი ცხოვრების რომანის დასაწყისია.“</blockquote>
+            <figcaption class="ss-quote__author" id="r-quote-author">ოსკარ უაილდი</figcaption>
+          </figure>
+        </div>
+      </div>
+      <footer class="bog-result-page__bar">
+        <button class="bog-btn" data-type="primary" data-width="fill" id="r-account">ანგარიშზე გადატანა</button>
+      </footer>
+    </section>
+  </section>
+
+  <!-- ============ 3a. ანგარიშზე გადატანა (own-account transfer: from the piggy bank to an account) ============ -->
+  <section class="screen" id="s-transfer" hidden>
+    <header class="bog-navbar">
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="უკან" id="t-back"><span class="bog-icon" data-icon="chevron-left"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">ანგარიშზე გადატანა</h1></div>
+        <div class="bog-navbar__actions"><button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="ჩატი"><span class="bog-icon" data-icon="chat"></span></button></div>
+      </div>
+    </header>
+    <div class="screen__body">
+      <main class="bog-section-page">
+        <!-- From: the surprise piggy bank, fixed (read-only Account Select) -->
+        <section class="bog-section">
+          <header class="bog-section__header ss-header"><div class="bog-section__heading"><h2 class="bog-section__title">საიდან გადავიტანოთ?</h2></div></header>
+          <div class="bog-section__content">
+            <div class="bog-select" data-variant="account">
+              <button type="button" class="bog-select__box" aria-readonly="true">
+                <span class="bog-select__text">
+                  <span class="bog-select__label">სიურპრიზის ყულაბა</span>
+                  <span class="bog-select__value"><span data-bind="saved">0.00</span> ₾</span>
+                </span>
+                <span class="bog-illustration" data-size="40"><img src="assets/img/ds-gift.svg" alt=""></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- To: the customer's own account (Account Select → Account Picker Page). The whole surprise is moved, no amount field -->
+        <section class="bog-section">
+          <header class="bog-section__header ss-header"><div class="bog-section__heading"><h2 class="bog-section__title">სად გადავიტანოთ?</h2></div></header>
+          <div class="bog-section__content">
+            <div class="bog-select" data-variant="account" data-page="p-collect" data-value="a1" id="t-to">
+              <button type="button" class="bog-select__box">
+                <span class="bog-select__text">
+                  <span class="bog-select__label">Account Name<span class="bog-select__fav"></span></span>
+                  <span class="bog-select__value"><span data-bind="balance">12,500.00</span> ₾</span>
+                </span>
+                <span class="bog-card-art" data-size="40"><img src="assets/fig/card-sky.png" alt=""></span>
+                <span class="bog-select__chevron"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="bog-stickybar">
+      <div class="bog-stickybar__buttons"><button class="bog-btn" data-type="primary" data-width="fill" id="t-submit">გადატანა</button></div>
+      <span class="bog-stickybar__home"></span>
+    </footer>
+  </section>
+
+  <!-- ============ 4. შედეგი ============ -->
+  <section class="screen" id="s-done" hidden>
+    <section class="bog-result-page" style="flex:1">
+      <header class="bog-result-page__nav">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="დახურვა" data-to="s-home"><span class="bog-icon" data-icon="close"></span></button>
+      </header>
+      <div class="bog-result-page__main">
+        <div class="bog-result" data-status="success">
+          <span class="bog-result__icon"></span>
+          <div class="bog-result__text">
+            <h2 class="bog-result__title" id="d-title">საჩუქარი ანგარიშზეა</h2>
+            <p class="bog-result__desc">დახარჯე საკუთარ თავზე — ეს შენი დამსახურებაა. ყულაბა კი შემდეგ სიურპრიზს უკვე აგროვებს</p>
+          </div>
+          <div class="bog-result__amount">
+            <p class="bog-result__amount-title">თანხა</p>
+            <div class="bog-amount" data-size="large" data-align="center"><div class="bog-amount__main"><span class="bog-amount__value" id="d-amount">0.00</span><span class="bog-amount__currency">₾</span></div></div>
+          </div>
+        </div>
+      </div>
+      <footer class="bog-result-page__bar">
+        <button class="bog-btn" data-type="primary" data-width="fill" data-to="s-home">გასაგებია</button>
+      </footer>
+    </section>
+  </section>
+
+  <!-- ============ სად? (Account Picker Page for the transfer's "To" Account Select) ============ -->
+  <div class="bog-account-page" id="p-collect" hidden role="dialog" aria-modal="true" aria-label="სად გადავიტანოთ?">
+    <header class="bog-navbar" data-background>
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="უკან" data-page-close><span class="bog-icon" data-icon="chevron-left"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">სად გადავიტანოთ?</h1></div>
+      </div>
+    </header>
+    <div class="bog-account-page__body">
+      <main class="bog-section-page">
+        <section class="bog-section">
+          <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">აირჩიე ანგარიში</h2></div></header>
+          <div class="bog-section__content bog-picker-group">
+            <div class="bog-picker" data-value="a1" data-label="Account Name" data-fav data-media="assets/fig/card-sky.png">
+              <div class="bog-picker__box" role="button" tabindex="0">
+                <div class="bog-picker__head">
+                  <div class="bog-picker__info">
+                    <span class="bog-picker__title">Account Name<span class="bog-picker__fav"></span></span>
+                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value" data-bind="balance">12,500.00</span><span class="bog-amount__currency">₾</span></div></div>
+                  </div>
+                  <span class="bog-card-art" data-size="56"><img src="assets/fig/card-sky.png" alt=""></span>
+                </div>
+                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">970.29</span>₾</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
+              </div>
+            </div>
+            <div class="bog-picker" data-value="a2" data-label="GE31BG.....3214" data-media="assets/img/card-visa-sky.png">
+              <div class="bog-picker__box" role="button" tabindex="0">
+                <div class="bog-picker__head">
+                  <div class="bog-picker__info">
+                    <span class="bog-picker__title">GE31BG0000000000003214</span>
+                    <div class="bog-amount" data-size="medium"><div class="bog-amount__main"><span class="bog-amount__value">40.00</span><span class="bog-amount__currency">₾</span></div></div>
+                  </div>
+                  <span class="bog-card-art" data-size="56"><img src="assets/img/card-visa-sky.png" alt=""></span>
+                </div>
+                <div class="bog-amount__balances"><span class="bog-amount__balance" data-active><span class="bog-amount__num">40.00</span>₾</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>$</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>€</span><span class="bog-amount__balance"><span class="bog-amount__num">0.00</span>£</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="bog-stickybar">
+      <div class="bog-stickybar__buttons"><button class="bog-btn" data-type="primary" data-width="fill" data-page-choose>არჩევა</button></div>
+      <span class="bog-stickybar__home"></span>
+    </footer>
+  </div>
+
+</div>
+</body>
+</html>

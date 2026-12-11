@@ -1,0 +1,125 @@
+/* Surprise piggy bank prototype — layout only. Components come from bog-ui. */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--layer-layer-02); font-family: var(--font-family-bog); color: var(--text-primary); }
+
+/* Phone frame on desktop; full screen on a real phone */
+.phone { position: fixed; inset: 0; overflow: hidden; background: var(--layer-layer-01); transform: translateZ(0); }
+@media (min-width: 520px) and (min-height: 700px) {
+  .phone { inset: auto; top: 50%; left: 50%; width: 375px; height: 812px; margin: -406px 0 0 -187.5px; border-radius: 40px; box-shadow: 0 0 0 1px var(--border-alpha-01), 0 24px 64px var(--layer-alpha-02); }
+}
+@media (min-width: 520px) and (max-height: 830px) and (min-height: 700px) {
+  .phone { transform: translateZ(0) scale(calc(100vh / 840px)); }
+}
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--layer-layer-01); transition: transform .32s cubic-bezier(.33,0,.16,1), opacity .32s; }
+.screen[hidden] { display: none; }
+.screen[data-anim="in-right"] { transform: translateX(100%); }
+.screen[data-anim="in-left"] { transform: translateX(-30%); opacity: .6; }
+.screen__body { flex: 1 1 auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--spacing-padding-2x-large); }
+html.bog-sheet-locked .screen__body { overflow: hidden; }
+
+/* No status bar: keep 16px between the top edge and the navigation bar */
+.screen > .bog-navbar,
+.bog-result-page__nav { padding-top: var(--spacing-padding-default); }
+
+/* Tab bar floats over the bottom of the home screen */
+.ss-tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+#s-home .screen__body { padding-bottom: 120px; }
+
+/* Stories row. Story Cover is not in bog-ui yet; this is a stand-in (Figma: Story Cover, 88×112, selected border) */
+.ss-stories { display: flex; gap: var(--spacing-gap-small); padding: var(--spacing-padding-default) var(--spacing-padding-default) 0; overflow-x: auto; scrollbar-width: none; }
+.ss-stories::-webkit-scrollbar { display: none; }
+.ss-story { flex: none; width: 88px; height: 112px; box-sizing: border-box; padding: 2px; border: 2px solid var(--border-selected); border-radius: var(--radius-default); }
+.ss-story img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-medium); }
+
+/* Available balance row with the eye button */
+.ss-available { display: flex; align-items: center; gap: var(--spacing-gap-default); padding: var(--spacing-padding-default) var(--spacing-padding-default) 0; }
+.ss-available__text { flex: 1; min-width: 0; }
+.ss-available__label { margin: 0; font-size: var(--body-medium-size); line-height: var(--body-medium-line-height); color: var(--text-primary); }
+.ss-available__value { margin: 2px 0 0; font-size: var(--label-medium-size); line-height: var(--label-medium-line-height); font-weight: var(--label-medium-weight); }
+
+/* Account section. Hero / Account Section is not in bog-ui yet: Account Card stand-in (Card art + Amount), Action Items below */
+.ss-account { display: flex; flex-direction: column; gap: var(--spacing-gap-default); padding: var(--spacing-padding-default); }
+.ss-account__card { display: flex; flex-direction: column; gap: var(--spacing-gap-small); min-height: 158px; box-sizing: border-box; padding: var(--spacing-padding-default); border-radius: var(--radius-default); background: var(--layer-layer-02); }
+.ss-account__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.ss-account__badge { width: 26px; height: 16px; }
+.ss-account__info { display: flex; flex-direction: column; }
+.ss-account__name { font-size: var(--label-small-size); line-height: var(--label-small-line-height); font-weight: var(--label-small-weight); }
+/* Hero / Account Section "Action Button" (Style=Icon, Size=Large): not in bog-ui yet. Built on Action Item,
+   only its circle tokens and shape change to match Figma: Button/Secondary/default fill, Icon/accent icon, 24px radius */
+.ss-account .bog-action-item { --_circle: var(--button-secondary-default); --_circle-pressed: var(--button-secondary-pressed); --_icon: var(--icon-accent); }
+.ss-account .bog-action-item__circle { border-radius: 24px; }
+.ss-sections { padding-top: var(--spacing-padding-default); }
+
+/* Outlined section container (Figma SectionContainer with a border) */
+.ss-box { padding: var(--spacing-padding-default) var(--spacing-padding-default) var(--spacing-padding-x-small); border: 1px solid var(--border-border-01); border-radius: var(--radius-default); }
+.ss-box > .bog-section__header { min-height: 20px; }
+
+/* Text Image Card is not in bog-ui yet: stand-in (Figma: Text Image Card, Square, 196×176) */
+.ss-offers, .ss-budgets { display: flex; gap: var(--spacing-gap-default); margin: 0 calc(-1 * var(--spacing-padding-default)); padding: 0 var(--spacing-padding-default); overflow-x: auto; scrollbar-width: none; }
+.ss-offers::-webkit-scrollbar, .ss-budgets::-webkit-scrollbar { display: none; }
+.ss-offer { flex: none; display: flex; flex-direction: column; gap: var(--spacing-gap-small); width: 196px; min-height: 176px; box-sizing: border-box; padding: 12px 12px 12px var(--spacing-padding-default); border-radius: var(--radius-default); background: var(--layer-layer-02); color: var(--text-primary); text-decoration: none; }
+.ss-offer__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.ss-offer__close { display: grid; place-items: center; width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--layer-alpha-02); color: var(--icon-primary); }
+.ss-offer__close .bog-icon { width: 10px; height: 10px; }
+.ss-offer__title { font-size: var(--body-medium-size); line-height: var(--body-medium-line-height); }
+.ss-offer__caption { margin-top: -2px; font-size: var(--body-small-size); line-height: var(--body-small-line-height); color: var(--text-secondary); }
+.ss-offer__accent { font-size: var(--label-medium-size); line-height: var(--label-medium-line-height); font-weight: var(--label-medium-weight); color: var(--text-accent); }
+
+/* Budget cards scroll sideways like the Figma slider */
+.ss-budgets { flex-wrap: nowrap; }
+.ss-budgets > .bog-budget { flex: 0 0 193px; }
+
+/* Push notification: List Item + Media Square, framed like an iOS banner and sliding down over the app */
+.ss-push.bog-list-item { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 1000; width: auto; align-items: flex-start; padding: 12px; border-radius: 22px; background: var(--layer-layer-01); box-shadow: 0 0 0 1px var(--border-alpha-01), 0 12px 32px var(--layer-alpha-02); text-align: left; cursor: pointer; transform: translateY(-140%); opacity: 0; transition: transform .35s cubic-bezier(.33,0,.16,1), opacity .35s; }
+.ss-push[hidden] { display: none; }
+.ss-push--in.bog-list-item { transform: none; opacity: 1; }
+.ss-push .bog-list-item__secondary { white-space: normal; }
+.ss-push__time { align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .ss-push { transition: none; } }
+
+.ss-hint { margin: 0; font-size: var(--body-small-size); line-height: var(--body-small-line-height); color: var(--text-secondary); }
+.ss-positive { color: var(--text-success); }
+.ss-hidden { display: none !important; }
+
+/* Ready: the gift row gently wiggles to invite a tap */
+.ss-ready .bog-icon-holder { animation: ss-wiggle 1.6s ease-in-out infinite; }
+@keyframes ss-wiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-10deg); } 82% { transform: rotate(9deg); } 88% { transform: rotate(-6deg); } 94% { transform: rotate(3deg); } }
+
+/* Reveal: the gift bounces in */
+#s-reveal:not([hidden]) .ss-gift { animation: ss-pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes ss-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ss-ready .bog-icon-holder, #s-reveal .ss-gift { animation: none; } }
+
+/* Prototype control, outside the phone (desktop only; on a phone tap the account card to pay) */
+.proto-panel { position: fixed; top: 24px; left: 24px; z-index: 10; width: 260px; display: flex; flex-direction: column; gap: var(--spacing-gap-small); padding: var(--spacing-padding-default); border-radius: var(--radius-medium); background: var(--layer-layer-01); box-shadow: 0 0 0 1px var(--border-alpha-01); }
+.proto-panel__label { margin: 0; font-size: var(--label-medium-size); line-height: var(--label-medium-line-height); font-weight: var(--label-medium-weight); }
+.proto-panel__hint { margin: 0; font-size: var(--body-small-size); line-height: var(--body-small-line-height); color: var(--text-secondary); }
+/* Medium widths: the phone moves right so the panel fits beside it */
+@media (min-width: 720px) and (max-width: 999px) and (min-height: 700px) { .phone { left: 332px; margin-left: 0; } }
+@media (max-width: 719px), (max-height: 699px) { .proto-panel { display: none; } }
+
+/* Figma list rows keep the label on one line with an ellipsis */
+.ss-sections .bog-list-item__label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ss-sections .bog-list-item__content { min-width: 0; }
+
+/* Quote under the surprise amount. Not in bog-ui yet: stand-in built from tokens */
+.ss-quote { margin: var(--spacing-gap-medium) 0 0; padding: var(--spacing-padding-default); border-radius: var(--radius-default); background: var(--layer-layer-02); text-align: center; }
+.ss-quote__text { margin: 0; font-size: var(--body-medium-size); line-height: var(--body-medium-line-height); color: var(--text-primary); }
+.ss-quote__author { margin-top: var(--spacing-gap-x-small); font-size: var(--body-small-size); line-height: var(--body-small-line-height); color: var(--text-secondary); }
+
+/* Gift shortcut in the navigation bar (left of Search) */
+.ss-nav-gift { display: flex; align-items: center; margin: 0 var(--spacing-padding-x-small); -webkit-tap-highlight-color: transparent; }
+
+/* Activation sheet: gift illustration as the surprise hook */
+.ss-sheet-hero { display: flex; justify-content: center; padding-bottom: var(--spacing-gap-medium); }
+
+/* Setup page: form-like rhythm. Hero text → first question 24, question → control 12, control → hint 8, between questions 24 */
+#s-setup .bog-hero { padding-bottom: 0; }
+#s-setup .bog-section-page { padding-top: var(--spacing-padding-large); gap: var(--spacing-gap-large); }
+#s-setup .bog-section { gap: var(--spacing-gap-medium); }
+#s-setup .bog-section__header { min-height: 0; }
+#h-surprise { cursor: pointer; }
+
+/* Transfer page: section headers hug their title (no 42px title+description height) */
+.ss-header { min-height: 0; }
