@@ -59,8 +59,8 @@
     }
     $(".pig-card-stack__back", cardSelect).classList.toggle("pig-hidden", !many);
 
-    // AmEx chosen → its debit account selector
-    amexSelect.classList.toggle("pig-hidden", !hasAmex);
+    // AmEx chosen → its own section with the debit account selector
+    $("#amex-section").classList.toggle("pig-hidden", !hasAmex);
     var debit = info(amexPage, state.amexDebit);
     amexSelect.setAttribute("data-value", debit.value);
     $(".bog-select__value", amexSelect).textContent = debit.balance;
