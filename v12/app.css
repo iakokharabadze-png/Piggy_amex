@@ -63,5 +63,3 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 #s-start > .bog-stickybar .bog-btn { pointer-events: auto; }
 #s-start .screen__body { padding-bottom: 120px; } /* room to scroll the last block above the button */
 
-/* Info button beside the AmEx section title (opens the explanation sheet) */
-.pig-info-btn { flex: none; align-self: flex-start; }

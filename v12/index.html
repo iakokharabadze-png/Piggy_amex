@@ -70,20 +70,17 @@
           </div>
         </section>
 
-        <!-- Visible from the start. AmEx is an addition, not an alternative: on / off with the toggle in the List item.
-             The promise (credit limit untouched) is visible before switching on. -->
+        <!-- Visible from the start, no section header. AmEx is an addition, not an alternative: on / off with the toggle in the List item;
+             the terms (debit account, no extra fee) are the row's description. -->
         <section class="bog-section" id="amex-section">
-          <header class="bog-section__header pig-header"><div class="bog-section__heading"><h2 class="bog-section__title">შეაგროვე AmEx-ით გადახდისას</h2><p class="bog-section__desc">თანხა სადებეტო ანგარიშიდან ჩამოიჭრება, დამატებითი საკომისიოს გარეშე</p></div>
-            <button class="bog-icon-btn pig-info-btn" data-type="neutral" data-size="small" aria-label="როგორ მუშაობს AmEx-ით შეგროვება" data-sheet-open="amex-sheet"><span class="bog-icon" data-icon="info"></span></button>
-          </header>
           <!-- AmEx row: List item (2 Line Reverse) with card art on the left and the Toggle Switch in the right slot; the whole row toggles -->
           <div class="bog-section__content">
             <div class="bog-list">
               <label class="bog-list-item">
                 <span class="bog-card-art" data-size="40"><img src="assets/img/card-amex-green.png" alt=""></span>
                 <span class="bog-list-item__content">
-                  <span class="bog-list-item__label">****6789</span>
-                  <span class="bog-list-item__subtitle">American Express Green</span>
+                  <span class="bog-list-item__label">შეაგროვე AmEx-ით</span>
+                  <span class="bog-list-item__subtitle">სადებეტოდან, უსაკომისიოდ</span>
                 </span>
                 <input type="checkbox" role="switch" class="bog-toggle__input" id="amex-toggle" aria-label="შეაგროვე AmEx-ით გადახდისას">
               </label>
@@ -175,18 +172,22 @@
   </div>
 
   <!-- ============ საიდან ჩარიცხავ? · AmEx (Account Picker Page, one account) ============ -->
-  <div class="bog-account-page" id="p-amex-accounts" hidden role="dialog" aria-modal="true" aria-label="საიდან ჩამოიჭრება?">
+  <div class="bog-account-page" id="p-amex-accounts" hidden role="dialog" aria-modal="true" aria-label="AmEx-ით გადახდისას">
     <header class="bog-navbar" data-background>
       <div class="bog-navbar__header">
         <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="უკან" data-page-close><span class="bog-icon" data-icon="chevron-left"></span></button>
-        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">საიდან ჩამოიჭრება?</h1></div>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">AmEx-ით გადახდისას</h1></div>
       </div>
     </header>
     <div class="bog-account-page__body">
       <main class="bog-section-page">
         <section class="bog-section">
-          <header class="bog-section__header pig-header"><div class="bog-section__heading"><h2 class="bog-section__title">AmEx-ის ჩამოჭრის ანგარიში</h2><p class="bog-section__desc">AmEx-ით გადახდისას ყულაბის თანხა ამ ანგარიშიდან ჩამოიჭრება</p></div></header>
+          <header class="bog-section__header pig-header"><div class="bog-section__heading"><h2 class="bog-section__title">საიდან ჩამოიჭრას თანხა?</h2></div></header>
           <div class="bog-section__content pig-pickers">
+            <!-- How it works and the two benefits: inline Feedback (info) with a title, no close -->
+            <div class="bog-feedback" data-status="info">
+              <div class="bog-feedback__text"><p class="bog-feedback__title">AmEx-ით გადახდისას</p><p class="bog-feedback__desc">თანხა არჩეული ანგარიშიდან ჩამოიჭრება, საკომისიოს გარეშე. AmEx-ის ლიმიტი არ იხარჯება.</p></div>
+            </div>
             <div class="bog-picker" data-value="c1" data-label="Multi-currency Account" data-balance="2,000.00 ₾" data-fav data-media="assets/img/card-visa-sky.png">
               <div class="bog-picker__box" role="button" tabindex="0">
                 <div class="bog-picker__head">
@@ -231,27 +232,6 @@
       <div class="bog-stickybar__buttons"><button class="bog-btn" data-type="primary" data-width="fill" data-page-choose>არჩევა</button></div>
       <span class="bog-stickybar__home"></span>
     </footer>
-  </div>
-
-  <!-- ============ AmEx-ის დამატება (Bottom Sheet, opened from the info button) ============ -->
-  <div class="bog-sheet" id="amex-sheet" hidden>
-    <div class="bog-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="amex-sheet-title">
-      <header class="bog-sheet__nav">
-        <div class="bog-sheet__heading">
-          <h2 class="bog-sheet__title" id="amex-sheet-title">როგორ მუშაობს?</h2>
-        </div>
-      </header>
-      <!-- One message, centered: Empty State (info) used as the explanation -->
-      <div class="bog-sheet__content">
-        <div class="bog-empty" data-type="info">
-          <p class="bog-empty__title">საკრედიტო ლიმიტი არ იხარჯება</p>
-          <p class="bog-empty__desc">ყულაბის თანხა ჩამოიჭრება შენი არჩეული სადებეტო ანგარიშიდან, დამატებითი საკომისიოს გარეშე</p>
-        </div>
-      </div>
-      <div class="bog-sheet__bar">
-        <button class="bog-btn" data-type="primary" data-width="fill" id="amex-confirm">გასაგებია</button>
-      </div>
-    </div>
   </div>
 
 </div>

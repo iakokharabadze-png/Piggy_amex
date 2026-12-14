@@ -131,8 +131,6 @@
     if (state.amex && !state.amexDebit) state.amexDebit = defaultDebit();
     renderStart();
   });
-  // Info sheet: "გასაგებია" only closes it
-  $("#amex-confirm").addEventListener("click", function () { BOG.closeSheet($("#amex-sheet")); });
   amexSelect.addEventListener("change", function (e) {
     state.amexDebit = e.detail.value;
     renderStart();
